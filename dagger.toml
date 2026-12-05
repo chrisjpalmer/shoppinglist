@@ -48,14 +48,11 @@ name = "backend"
 is-module = true
 name = "migration-tools"
 
-[sdks.go.scopes."backend/.dagger/modules/migration-tools".settings]
-dualClients = true
-
 [sdks.go.scopes."frontend/.dagger"]
 is-module = true
 name = "frontend"
 
-[sdks.go.scopes."backend/.dagger/tests"]
+[sdks.go.scopes."backend/.dagger/modules/migration-tools/tests"]
 clients = ["./backend/.dagger/modules/migration-tools"]
 
 [sdks.go.scopes.".dagger/modules/unittests"]

@@ -21,10 +21,15 @@ func New(
 	ctx context.Context,
 	ws *dagger.Workspace,
 ) (*Unittests, error) {
-	paths, err := ws.Glob(ctx, "**/.dagger/tests")
+	paths, err := ws.Glob(ctx, "**/tests/go.mod")
 	if err != nil {
 		return nil, err
 	}
+
+	for i := range paths {
+		paths[i] = filepath.Dir(paths[i])
+	}
+
 	return &Unittests{
 		Paths: paths,
 	}, nil
