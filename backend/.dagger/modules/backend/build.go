@@ -11,13 +11,19 @@ import (
 )
 
 // +check
-func (m *Backend) BuildCheck(ctx context.Context) (*dagger.Container, error) {
+func (m *Backend) BuildCheck(ctx context.Context) error {
 	plt, err := dag.DefaultPlatform(ctx)
 	if err != nil {
-		return nil, err
+		return err
 	}
 
-	return m.build(ctx, plt)
+	ctr, err := m.build(ctx, plt)
+	if err != nil {
+		return err
+	}
+
+	_, err = ctr.Sync(ctx)
+	return err
 }
 
 func (m *Backend) build(ctx context.Context, platform dagger.Platform) (_ *dagger.Container, rerr error) {

@@ -22,6 +22,7 @@
 ["","oci-sha",["docker.io/library/golang:1.26.1"],"sha256:cd78d88e00afadbedd272f977d375a6247455f3a4b1178f8ae8bbcb201743a8a"]
 ["","oci-sha",["docker.io/library/golang:1.26.1-alpine"],"sha256:2389ebfa5b7f43eeafbd6be0c3700cc46690ef842ad962f6c5bd6be49ed82039"]
 ["","oci-sha",["docker.io/library/golang:1.26.8-alpine"],"sha256:8ac98ca534ac3f51e1f420a1dd2c15e74c75cfa0f23f3ad27eb5d7236c349a0c"]
+["","oci-sha",["docker.io/library/golang:1.27"],"sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5"]
 ["","oci-sha",["docker.io/library/golang:1.27-alpine"],"sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280"]
 ["","oci-sha",["docker.io/library/node:22.18.0"],"sha256:3266bc9e8bee1acc8a77386eefaf574987d2729b8c5ec35b0dbd6ddbc40b0ce2"]
 ["","oci-sha",["docker.io/sqlc/sqlc:1.29.0"],"sha256:0de3f476fb9c11192b4dd5413c531512e9fc5b3ec3cce075b7d7b4709a0c3e58"]

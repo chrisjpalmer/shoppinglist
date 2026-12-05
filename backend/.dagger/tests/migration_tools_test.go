@@ -1,12 +1,11 @@
 package module_tests
 
 import (
+	_ "embed"
 	"testing"
 
-	dagger "github.com/shoppinglist/backend/.dagger/tests/internal/dagger/clients/migration-tools"
-	"github.com/shoppinglist/backend/.dagger/tests/internal/dagger/clients/migration-tools/dag"
-
-	_ "embed"
+	"dagger.io/dagger/core"
+	migrationtools "github.com/shoppinglist/backend/.dagger/tests/internal/dagger/clients/migration-tools"
 )
 
 var (
@@ -50,7 +49,7 @@ func TestMigrationToolsNODBEnv(t *testing.T) {
 	ctx := t.Context()
 
 	code, err := toolsCtr(toSql).
-		WithExec([]string{"/migrations/entrypoint.sh"}, dagger.ContainerWithExecOpts{Expect: dagger.ReturnTypeAny}).
+		WithExec([]string{"/migrations/entrypoint.sh"}, core.ContainerWithExecOpts{Expect: core.ReturnTypeAny}).
 		ExitCode(ctx)
 
 	if err != nil {
@@ -62,18 +61,18 @@ func TestMigrationToolsNODBEnv(t *testing.T) {
 	}
 }
 
-func toolsCtr(toSql string) *dagger.Container {
-	ctr := dag.Container().From("alpine:latest")
+func toolsCtr(toSql string) *core.Container {
+	ctr := core.NewContainer().From("alpine:latest")
 
-	ctr = dag.MigrationTools().InstallMigrationTools(ctr)
+	ctr = migrationtools.New().InstallMigrationTools(ctr)
 
-	return dag.MigrationTools().MountSchemaSQL(ctr, dag.File("to.sql", toSql))
+	return migrationtools.New().MountSchemaSQL(ctr, core.NewFile("to.sql", toSql))
 }
 
 // reads a schema file into a sqlite database and returns the database file produced
-func dbForSchema(schema string) *dagger.File {
-	return dag.Container().From("alpine/sqlite:3.51.2").
-		WithFile("/app/schema.sql", dag.File("schema.sql", schema)).
-		WithExec([]string{"/app/db.db", ".read /app/schema.sql"}, dagger.ContainerWithExecOpts{UseEntrypoint: true}).
+func dbForSchema(schema string) *core.File {
+	return core.NewContainer().From("alpine/sqlite:3.51.2").
+		WithFile("/app/schema.sql", core.NewFile("schema.sql", schema)).
+		WithExec([]string{"/app/db.db", ".read /app/schema.sql"}, core.ContainerWithExecOpts{UseEntrypoint: true}).
 		File("/app/db.db")
 }

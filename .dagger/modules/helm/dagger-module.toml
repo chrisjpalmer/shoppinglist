@@ -1,12 +1,10 @@
 name = "helm"
-engineVersion = "v0.21.7"
+include = []
 
-[runtime]
-source = "go"
+[entrypoint]
+kind = "dang"
+source = "./internal/dagger/entrypoint"
 
 [[dependencies]]
-name = "registry-config"
-source = "github.com/dagger/dagger/toolchains/release/registry-config@d8811256e5e901e6760f7011431080fedd61fc47"
-
-[codegen]
-automaticGitignore = false
+name = "go"
+source = "github.com/dagger/go@262b66dc9683ed6c2bcd55a8f5b85eff62b1c152"
