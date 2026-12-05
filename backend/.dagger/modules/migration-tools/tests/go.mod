@@ -3,7 +3,7 @@ module github.com/shoppinglist/backend/.dagger/tests
 go 1.27
 
 require (
-	dagger.io/dagger v1.0.0-beta.30
+	dagger.io/dagger v1.0.0-beta.31
 	github.com/Khan/genqlient v0.8.1
 	github.com/dagger/querybuilder v0.0.0-20260402040506-574a5e81cb59
 )
