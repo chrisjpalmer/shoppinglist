@@ -12,6 +12,11 @@ source = "backend/.dagger/modules/backend"
 [modules.dagger-go-sdk]
 source = "github.com/dagger/go-sdk@1.9.3"
 
+[modules.dagger-go-sdk.settings]
+globalClient = true
+dangEntrypoint = true
+unifiedClients = true
+
 [modules.frontend]
 source = "frontend/.dagger"
 
@@ -43,12 +48,12 @@ name = "backend"
 is-module = true
 name = "migration-tools"
 
+[sdks.go.scopes."backend/.dagger/modules/migration-tools".settings]
+dualClients = true
+
 [sdks.go.scopes."frontend/.dagger"]
 is-module = true
 name = "frontend"
-
-[sdks.go.scopes."backend/.dagger/modules/migration-tools".settings]
-dualClients = true
 
 [sdks.go.scopes."backend/.dagger/tests"]
 clients = ["./backend/.dagger/modules/migration-tools"]

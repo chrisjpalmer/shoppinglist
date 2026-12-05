@@ -1,20 +1,10 @@
 name = "shoppinglist"
-engineVersion = "v0.21.7"
+include = []
 
-[runtime]
-source = "go"
-
-[[dependencies]]
-name = "backend"
-source = "../../../backend/.dagger/modules/backend"
+[entrypoint]
+kind = "dang"
+source = "./internal/dagger/entrypoint"
 
 [[dependencies]]
-name = "frontend"
-source = "../../../frontend/.dagger"
-
-[[dependencies]]
-name = "helm"
-source = "../helm"
-
-[codegen]
-automaticGitignore = false
+name = "go"
+source = "github.com/dagger/go@262b66dc9683ed6c2bcd55a8f5b85eff62b1c152"

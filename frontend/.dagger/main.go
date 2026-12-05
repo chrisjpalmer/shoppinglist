@@ -43,13 +43,19 @@ func New(
 }
 
 // +check
-func (m *Frontend) BuildCheck(ctx context.Context) (*dagger.Container, error) {
+func (m *Frontend) BuildCheck(ctx context.Context) error {
 	plt, err := dag.DefaultPlatform(ctx)
 	if err != nil {
-		return nil, err
+		return err
 	}
 
-	return m.build(ctx, plt)
+	ctr, err := m.build(ctx, plt)
+	if err != nil {
+		return err
+	}
+
+	_, err = ctr.Sync(ctx)
+	return err
 }
 
 func (m *Frontend) build(
