@@ -2,11 +2,11 @@ name = "backend"
 engineVersion = "v0.21.7"
 
 [runtime]
-  source = "go"
+source = "go"
 
 [[dependencies]]
-  name = "migration-tools"
-  source = "../migration-tools"
+name = "migration-tools"
+source = "../migration-tools"
 
 [codegen]
-  automaticGitignore = false
+automaticGitignore = false

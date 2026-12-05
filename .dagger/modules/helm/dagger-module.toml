@@ -2,11 +2,11 @@ name = "helm"
 engineVersion = "v0.21.7"
 
 [runtime]
-  source = "go"
+source = "go"
 
 [[dependencies]]
-  name = "registry-config"
-  source = "github.com/dagger/dagger/toolchains/release/registry-config@d8811256e5e901e6760f7011431080fedd61fc47"
+name = "registry-config"
+source = "github.com/dagger/dagger/toolchains/release/registry-config@d8811256e5e901e6760f7011431080fedd61fc47"
 
 [codegen]
-  automaticGitignore = false
+automaticGitignore = false
