@@ -2,19 +2,19 @@ name = "shoppinglist"
 engineVersion = "v0.21.7"
 
 [runtime]
-  source = "go"
+source = "go"
 
 [[dependencies]]
-  name = "backend"
-  source = "../../../backend/.dagger/modules/backend"
+name = "backend"
+source = "../../../backend/.dagger/modules/backend"
 
 [[dependencies]]
-  name = "frontend"
-  source = "../../../frontend/.dagger"
+name = "frontend"
+source = "../../../frontend/.dagger"
 
 [[dependencies]]
-  name = "helm"
-  source = "../helm"
+name = "helm"
+source = "../helm"
 
 [codegen]
-  automaticGitignore = false
+automaticGitignore = false

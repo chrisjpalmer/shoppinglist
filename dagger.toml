@@ -10,7 +10,7 @@ kubeEnv="file://./local/kubecfg_rpi.yaml"
 source = "backend/.dagger/modules/backend"
 
 [modules.dagger-go-sdk]
-source = "github.com/dagger/go-sdk"
+source = "github.com/dagger/go-sdk@1.9.3"
 
 [modules.frontend]
 source = "frontend/.dagger"

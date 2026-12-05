@@ -2,7 +2,7 @@ name = "frontend"
 engineVersion = "v0.21.7"
 
 [runtime]
-  source = "go"
+source = "go"
 
 [codegen]
-  automaticGitignore = false
+automaticGitignore = false

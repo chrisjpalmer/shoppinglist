@@ -29,6 +29,12 @@ func (r *MigrationTools) WithGraphQLQuery(q *querybuilder.Selection) *MigrationT
 	}
 }
 
+// withLoadedID is the MigrationTools that q, a query of the node whose
+// ID is id, selects, knowing that ID (Loaded).
+func (r *MigrationTools) withLoadedID(q *querybuilder.Selection, id ID) *MigrationTools {
+	return &MigrationTools{query: q, id: &id}
+}
+
 // CheckMigrationValid - checks whether a migration from the previous schema to the new schema succeeds.
 func (r *MigrationTools) CheckMigrationValid(ctx context.Context, prevSchemaSql *File, newSchemaSql *File) error {
 	assertNotNil("prevSchemaSql", prevSchemaSql)

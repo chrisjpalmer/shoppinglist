@@ -271,9 +271,9 @@ func NamingDictionary(ctx context.Context) ([]dagger.NamingTerm, error) {
 }
 
 // Load any object by its ID.
-func Node(id dagger.ID) dagger.Node {
+func Node(ctx context.Context, id dagger.ID) (dagger.Node, error) {
 	client := initClient()
-	return client.Node(id)
+	return client.Node(ctx, id)
 }
 
 // Load a GraphQL introspection schema for merging.
@@ -321,9 +321,9 @@ func SourceMap(filename string, line int, column int) *dagger.SourceMap {
 }
 
 // Constructs an SSHFS volume.
-func SshfsVolume(endpoint string, privateKey *dagger.Secret, opts ...dagger.SshfsVolumeOpts) *dagger.Volume {
+func SSHFSVolume(endpoint string, privateKey *dagger.Secret, opts ...dagger.SSHFSVolumeOpts) *dagger.Volume {
 	client := initClient()
-	return client.SshfsVolume(endpoint, privateKey, opts...)
+	return client.SSHFSVolume(endpoint, privateKey, opts...)
 }
 
 // Create a new TypeDef.

@@ -47,6 +47,12 @@ func (r *Unittests) WithGraphQLQuery(q *querybuilder.Selection) *Unittests {
 	}
 }
 
+// withLoadedID is the Unittests that q, a query of the node whose
+// ID is id, selects, knowing that ID (Loaded).
+func (r *Unittests) withLoadedID(q *querybuilder.Selection, id ID) *Unittests {
+	return &Unittests{query: q, id: &id}
+}
+
 func (r *Unittests) Get(key string) *UnittestsPackage {
 	q := r.query.Select("get")
 	q = q.Arg("key", key)
@@ -182,6 +188,12 @@ func (r *UnittestsPackage) WithGraphQLQuery(q *querybuilder.Selection) *Unittest
 		// must be reevaluated.
 		refetchID: true,
 	}
+}
+
+// withLoadedID is the UnittestsPackage that q, a query of the node whose
+// ID is id, selects, knowing that ID (Loaded).
+func (r *UnittestsPackage) withLoadedID(q *querybuilder.Selection, id ID) *UnittestsPackage {
+	return &UnittestsPackage{query: q, id: &id}
 }
 
 // A unique identifier for this UnittestsPackage.
