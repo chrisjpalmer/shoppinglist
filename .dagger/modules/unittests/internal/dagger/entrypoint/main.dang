@@ -35,8 +35,8 @@ type Entrypoint implements ModuleEntrypoint {
         .withCollection
         .withFunction(
           function("Package", typeDef.withObject("Package"))
-            .withSourceMap(sourceMap("main.go", 32, 1))
-            .withArg("path", typeDef.withKind(TypeDefKind.STRING_KIND), sourceMap: sourceMap("main.go", 32, 29))
+            .withSourceMap(sourceMap("main.go", 37, 1))
+            .withArg("path", typeDef.withKind(TypeDefKind.STRING_KIND), sourceMap: sourceMap("main.go", 37, 29))
         )
         .withCollectionGet("Package")
         .withField("Paths", typeDef.withListOf(typeDef.withKind(TypeDefKind.STRING_KIND)), sourceMap: sourceMap("main.go", 15, 2))
@@ -46,14 +46,14 @@ type Entrypoint implements ModuleEntrypoint {
             .withSourceMap(sourceMap("main.go", 18, 1))
             .withArg("ws", typeDef.withObject("Workspace"), sourceMap: sourceMap("main.go", 20, 2))
         ),
-      typeDef.withObject("Package", sourceMap: sourceMap("main.go", 36, 6))
+      typeDef.withObject("Package", sourceMap: sourceMap("main.go", 41, 6))
         .withFunction(
           function("Test", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
-            .withSourceMap(sourceMap("main.go", 41, 1))
+            .withSourceMap(sourceMap("main.go", 46, 1))
             .withCheck
-            .withArg("ws", typeDef.withObject("Workspace"), sourceMap: sourceMap("main.go", 41, 45))
+            .withArg("ws", typeDef.withObject("Workspace"), sourceMap: sourceMap("main.go", 46, 45))
         )
-        .withField("Path", typeDef.withKind(TypeDefKind.STRING_KIND), sourceMap: sourceMap("main.go", 37, 2))
+        .withField("Path", typeDef.withKind(TypeDefKind.STRING_KIND), sourceMap: sourceMap("main.go", 42, 2))
     ]
   }
 
