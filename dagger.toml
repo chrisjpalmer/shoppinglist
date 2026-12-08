@@ -63,3 +63,6 @@ is-module = true
 [env.ci.modules.shoppinglist.settings]
 registryPassword = "env://GH_API_KEY"
 kubeEnv = "env://KUBECTL_FILE"
+
+[modules.editor]
+source = "github.com/vito/editor"
