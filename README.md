@@ -12,13 +12,6 @@ A pet project to keep track of my shopping!
 Originally there was only the meal planning site ( written in svelte ).
 A new shopping site is being built out in htmx / gotempl for a bit of fun.
 
-A preview version of the sites is hosted on railway:
-
-- Meal Planning Site: https://frontend-production-4312.up.railway.app/
-- Shopping Site: https://backend-production-28fe5.up.railway.app/shopping
-
-The full project and its [settings can be viewed here](https://railway.com/project/8c0aadfe-273e-469b-a372-ad00f4f5b025)
-
 *For more information on the architecture, [see the architecture doc](./doc/reference/architecture.md)*
 
 ## Running the project

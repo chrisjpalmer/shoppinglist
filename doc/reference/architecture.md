@@ -11,7 +11,6 @@
 
 - Deployment:
     - k3s on a raspberry pi
-    - Railway for the preview site
 
 - CI/CD: Github Actions + Dagger
 
