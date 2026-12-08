@@ -25,33 +25,33 @@ type Entrypoint implements ModuleEntrypoint {
 
   pub types: [TypeDef!]! {
     [
-      typeDef.withObject("MigrationTools", sourceMap: sourceMap("main.go", 11, 6))
+      typeDef.withObject("MigrationTools", sourceMap: sourceMap("main.go", 12, 6))
         .withFunction(
           function("CheckMigrationValid", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("CheckMigrationValid - checks whether a migration from the previous schema to the new schema succeeds.")
-            .withSourceMap(sourceMap("main.go", 20, 1))
-            .withArg("prevSchemaSQL", typeDef.withObject("File"), sourceMap: sourceMap("main.go", 20, 67))
-            .withArg("newSchemaSQL", typeDef.withObject("File"), sourceMap: sourceMap("main.go", 20, 95))
+            .withSourceMap(sourceMap("main.go", 21, 1))
+            .withArg("prevSchemaSQL", typeDef.withObject("File"), sourceMap: sourceMap("main.go", 21, 67))
+            .withArg("newSchemaSQL", typeDef.withObject("File"), sourceMap: sourceMap("main.go", 21, 93))
         )
         .withFunction(
           function("InstallMigrationTools", typeDef.withObject("Container"))
             .withDescription("InstallMigrationTools - installs the migration tools into the specified container")
-            .withSourceMap(sourceMap("main.go", 48, 1))
-            .withArg("ctr", typeDef.withObject("Container"), sourceMap: sourceMap("main.go", 48, 48))
+            .withSourceMap(sourceMap("main.go", 49, 1))
+            .withArg("ctr", typeDef.withObject("Container"), sourceMap: sourceMap("main.go", 49, 48))
         )
         .withFunction(
           function("MigrateDatabase", typeDef.withObject("File"))
             .withDescription("MigrateDatabase - migrates the passed in database, to the provided schema and returns it")
-            .withSourceMap(sourceMap("main.go", 15, 1))
-            .withArg("db", typeDef.withObject("File"), sourceMap: sourceMap("main.go", 15, 63))
-            .withArg("schemaSQL", typeDef.withObject("File"), sourceMap: sourceMap("main.go", 15, 80))
+            .withSourceMap(sourceMap("main.go", 16, 1))
+            .withArg("db", typeDef.withObject("File"), sourceMap: sourceMap("main.go", 16, 63))
+            .withArg("schemaSQL", typeDef.withObject("File"), sourceMap: sourceMap("main.go", 16, 78))
         )
         .withFunction(
           function("MountSchemaSQL", typeDef.withObject("Container"))
             .withDescription("MountSchemaSQL - installs the migration sql into the expected location")
-            .withSourceMap(sourceMap("main.go", 60, 1))
-            .withArg("ctr", typeDef.withObject("Container"), sourceMap: sourceMap("main.go", 60, 41))
-            .withArg("schemaSQL", typeDef.withObject("File"), sourceMap: sourceMap("main.go", 60, 64))
+            .withSourceMap(sourceMap("main.go", 61, 1))
+            .withArg("ctr", typeDef.withObject("Container"), sourceMap: sourceMap("main.go", 61, 41))
+            .withArg("schemaSQL", typeDef.withObject("File"), sourceMap: sourceMap("main.go", 61, 62))
         )
         .withConstructor(function("", typeDef.withObject("MigrationTools")))
     ]

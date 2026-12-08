@@ -2,13 +2,14 @@ package main
 
 import (
 	"context"
-	"dagger/helm/internal/dagger"
+
+	core "dagger.io/dagger/core"
 )
 
 // Returns a Helm chart from a source directory.
 func (m *Helm) Chart(
 	// A directory containing a Helm chart.
-	source *dagger.Directory,
+	source *core.Directory,
 ) *Chart {
 	return &Chart{
 		Directory: source,
@@ -18,20 +19,20 @@ func (m *Helm) Chart(
 
 // A Helm chart.
 type Chart struct {
-	Directory *dagger.Directory
+	Directory *core.Directory
 
 	// +private
 	Helm *Helm
 }
 
 // Lint a Helm chart.
-func (c *Chart) Lint(ctx context.Context) (*dagger.Container, error) {
+func (c *Chart) Lint(ctx context.Context) (*core.Container, error) {
 	return c.Helm.Lint(ctx, c.Directory)
 }
 
 // A Helm chart package.
 type Package struct {
-	File *dagger.File
+	File *core.File
 
 	// +private
 	Helm *Helm
@@ -72,7 +73,7 @@ func (c *Chart) Package(
 }
 
 // Add credentials for a registry.
-func (p *Package) WithRegistryAuth(address string, username string, secret *dagger.Secret) *Package {
+func (p *Package) WithRegistryAuth(address string, username string, secret *core.Secret) *Package {
 	p.Helm = p.Helm.WithRegistryAuth(address, username, secret)
 
 	return p
@@ -86,14 +87,14 @@ func (p *Package) WithoutRegistryAuth(address string) *Package {
 }
 
 // Mount a file as the kubeconfig file.
-func (p *Package) WithKubeconfigFile(file *dagger.File) *Package {
+func (p *Package) WithKubeconfigFile(file *core.File) *Package {
 	p.Helm = p.Helm.WithKubeconfigFile(file)
 
 	return p
 }
 
 // Mount a secret as the kubeconfig file.
-func (p *Package) WithKubeconfigSecret(secret *dagger.Secret) *Package {
+func (p *Package) WithKubeconfigSecret(secret *core.Secret) *Package {
 	p.Helm = p.Helm.WithKubeconfigSecret(secret)
 
 	return p
@@ -119,17 +120,17 @@ func (p *Package) Publish(
 	// Verify certificates of HTTPS-enabled servers using this CA bundle.
 	//
 	// +optional
-	caFile *dagger.File,
+	caFile *core.File,
 
 	// Identify registry client using this SSL certificate file.
 	//
 	// +optional
-	certFile *dagger.File,
+	certFile *core.File,
 
 	// Identify registry client using this SSL key file.
 	//
 	// +optional
-	keyFile *dagger.Secret,
+	keyFile *core.Secret,
 ) error {
 	return p.Helm.Push(ctx, p.File, registry, plainHttp, insecureSkipTlsVerify, caFile, certFile, keyFile)
 }

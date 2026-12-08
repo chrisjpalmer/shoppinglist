@@ -1,12 +1,10 @@
 package main
 
-import (
-	"dagger/frontend/internal/dagger"
-)
+import core "dagger.io/dagger/core"
 
 // GenerateProtos - generate protobuf codegen from .proto files
 // +generate
-func (m *Frontend) GenerateProtos() *dagger.Changeset {
+func (m *Frontend) GenerateProtos() *core.Changeset {
 	gen := m.buildCtr().
 		WithExec([]string{"npm", "install"}).
 		WithExec([]string{"npm", "run", "generate-protos"}).

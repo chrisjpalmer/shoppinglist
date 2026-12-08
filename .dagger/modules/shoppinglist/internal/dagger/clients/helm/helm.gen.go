@@ -9,7 +9,7 @@ import (
 	"github.com/dagger/querybuilder"
 )
 
-type Helm struct { // helm (../../main.go:17:6)
+type Helm struct { // helm (../../main.go:19:6)
 	query *querybuilder.Selection
 	// refetchID is set when this object is built through a field marked
 	// @reevaluate: it fetches its ID on every use, so each use evaluates that
@@ -38,7 +38,7 @@ func (r *Helm) WithGraphQLQuery(q *querybuilder.Selection) *Helm {
 }
 
 // Returns a Helm chart from a source directory.
-func (r *Helm) Chart(source *Directory) *HelmChart { // helm (../../chart.go:9:1)
+func (r *Helm) Chart(source *Directory) *HelmChart { // helm (../../chart.go:10:1)
 	assertNotNil("source", source)
 	q := r.query.Select("chart")
 	q = q.Arg("source", source)
@@ -49,14 +49,14 @@ func (r *Helm) Chart(source *Directory) *HelmChart { // helm (../../chart.go:9:1
 	}
 }
 
-func (r *Helm) Container() *Container { // helm (../../main.go:18:2)
+func (r *Helm) Container() *Container { // helm (../../main.go:20:2)
 	q := r.query.Select("container")
 
 	return new(Container).WithGraphQLQuery(q)
 }
 
 // Create a new chart directory along with the common files and directories used in a chart.
-func (r *Helm) Create(name string) *HelmChart { // helm (../../main.go:108:1)
+func (r *Helm) Create(name string) *HelmChart { // helm (../../main.go:110:1)
 	q := r.query.Select("create")
 	q = q.Arg("name", name)
 
@@ -122,7 +122,7 @@ func (r *Helm) UnmarshalJSON(bs []byte) error {
 }
 
 // Lint a Helm chart directory.
-func (r *Helm) Lint(chart *Directory) *Container { // helm (../../main.go:122:1)
+func (r *Helm) Lint(chart *Directory) *Container { // helm (../../main.go:124:1)
 	assertNotNil("chart", chart)
 	q := r.query.Select("lint")
 	q = q.Arg("chart", chart)
@@ -135,13 +135,13 @@ type HelmLoginOpts struct {
 	//
 	// Allow connections to TLS registry without certs.
 	//
-	Insecure bool // helm (../../main.go:229:2)
+	Insecure bool // helm (../../main.go:231:2)
 }
 
 // Authenticate to an OCI registry.
 //
 // Note: Login stores credentials in the filesystem in plain text. Use WithRegistryAuth as a safer alternative.
-func (r *Helm) Login(host string, username string, password *Secret, opts ...HelmLoginOpts) *Helm { // helm (../../main.go:214:1)
+func (r *Helm) Login(host string, username string, password *Secret, opts ...HelmLoginOpts) *Helm { // helm (../../main.go:216:1)
 	assertNotNil("password", password)
 	q := r.query.Select("login")
 	for i := len(opts) - 1; i >= 0; i-- {
@@ -161,7 +161,7 @@ func (r *Helm) Login(host string, username string, password *Secret, opts ...Hel
 }
 
 // Remove credentials stored for an OCI registry.
-func (r *Helm) Logout(host string) *Helm { // helm (../../main.go:253:1)
+func (r *Helm) Logout(host string) *Helm { // helm (../../main.go:255:1)
 	q := r.query.Select("logout")
 	q = q.Arg("host", host)
 
@@ -176,19 +176,19 @@ type HelmPackageOpts struct {
 	//
 	// Set the appVersion on the chart to this version.
 	//
-	AppVersion string // helm (../../main.go:159:2)
+	AppVersion string // helm (../../main.go:161:2)
 	//
 	// Set the version on the chart to this semver version.
 	//
-	Version string // helm (../../main.go:164:2)
+	Version string // helm (../../main.go:166:2)
 	//
 	// Update dependencies from "Chart.yaml" to dir "charts/" before packaging.
 	//
-	DependencyUpdate bool // helm (../../main.go:169:2)
+	DependencyUpdate bool // helm (../../main.go:171:2)
 }
 
 // Build a Helm chart package.
-func (r *Helm) Package(chart *Directory, opts ...HelmPackageOpts) *File { // helm (../../main.go:150:1)
+func (r *Helm) Package(chart *Directory, opts ...HelmPackageOpts) *File { // helm (../../main.go:152:1)
 	assertNotNil("chart", chart)
 	q := r.query.Select("package")
 	for i := len(opts) - 1; i >= 0; i-- {
@@ -215,27 +215,27 @@ type HelmPushOpts struct {
 	//
 	// Use insecure HTTP connections for the chart upload.
 	//
-	PlainHTTP bool // helm (../../main.go:279:2)
+	PlainHTTP bool // helm (../../main.go:281:2)
 	//
 	// Skip tls certificate checks for the chart upload.
 	//
-	InsecureSkipTLSVerify bool // helm (../../main.go:284:2)
+	InsecureSkipTLSVerify bool // helm (../../main.go:286:2)
 	//
 	// Verify certificates of HTTPS-enabled servers using this CA bundle.
 	//
-	CaFile *File // helm (../../main.go:289:2)
+	CaFile *File // helm (../../main.go:291:2)
 	//
 	// Identify registry client using this SSL certificate file.
 	//
-	CertFile *File // helm (../../main.go:294:2)
+	CertFile *File // helm (../../main.go:296:2)
 	//
 	// Identify registry client using this SSL key file.
 	//
-	KeyFile *Secret // helm (../../main.go:299:2)
+	KeyFile *Secret // helm (../../main.go:301:2)
 }
 
 // Push a Helm chart package to an OCI registry.
-func (r *Helm) Push(ctx context.Context, pkg *File, registry string, opts ...HelmPushOpts) error { // helm (../../main.go:267:1)
+func (r *Helm) Push(ctx context.Context, pkg *File, registry string, opts ...HelmPushOpts) error { // helm (../../main.go:269:1)
 	assertNotNil("pkg", pkg)
 	if r.push != nil {
 		return nil
@@ -270,7 +270,7 @@ func (r *Helm) Push(ctx context.Context, pkg *File, registry string, opts ...Hel
 }
 
 // Mount a file as the kubeconfig file.
-func (r *Helm) WithKubeconfigFile(file *File) *Helm { // helm (../../main.go:90:1)
+func (r *Helm) WithKubeconfigFile(file *File) *Helm { // helm (../../main.go:92:1)
 	assertNotNil("file", file)
 	q := r.query.Select("withKubeconfigFile")
 	q = q.Arg("file", file)
@@ -282,7 +282,7 @@ func (r *Helm) WithKubeconfigFile(file *File) *Helm { // helm (../../main.go:90:
 }
 
 // Mount a secret as the kubeconfig file.
-func (r *Helm) WithKubeconfigSecret(secret *Secret) *Helm { // helm (../../main.go:99:1)
+func (r *Helm) WithKubeconfigSecret(secret *Secret) *Helm { // helm (../../main.go:101:1)
 	assertNotNil("secret", secret)
 	q := r.query.Select("withKubeconfigSecret")
 	q = q.Arg("secret", secret)
@@ -296,7 +296,7 @@ func (r *Helm) WithKubeconfigSecret(secret *Secret) *Helm { // helm (../../main.
 // Add credentials for a registry.
 //
 // Note: WithRegistryAuth overrides any previous or subsequent calls to Login/Logout.
-func (r *Helm) WithRegistryAuth(address string, username string, secret *Secret) *Helm { // helm (../../main.go:76:1)
+func (r *Helm) WithRegistryAuth(address string, username string, secret *Secret) *Helm { // helm (../../main.go:78:1)
 	assertNotNil("secret", secret)
 	q := r.query.Select("withRegistryAuth")
 	q = q.Arg("address", address)
@@ -310,7 +310,7 @@ func (r *Helm) WithRegistryAuth(address string, username string, secret *Secret)
 }
 
 // Removes credentials for a registry.
-func (r *Helm) WithoutRegistryAuth(address string) *Helm { // helm (../../main.go:83:1)
+func (r *Helm) WithoutRegistryAuth(address string) *Helm { // helm (../../main.go:85:1)
 	q := r.query.Select("withoutRegistryAuth")
 	q = q.Arg("address", address)
 
@@ -327,7 +327,7 @@ func (r *Helm) AsNode() Node {
 }
 
 // A Helm chart.
-type HelmChart struct { // helm (../../chart.go:20:6)
+type HelmChart struct { // helm (../../chart.go:21:6)
 	query *querybuilder.Selection
 	// refetchID is set when this object is built through a field marked
 	// @reevaluate: it fetches its ID on every use, so each use evaluates that
@@ -346,7 +346,7 @@ func (r *HelmChart) WithGraphQLQuery(q *querybuilder.Selection) *HelmChart {
 	}
 }
 
-func (r *HelmChart) Directory() *Directory { // helm (../../chart.go:21:2)
+func (r *HelmChart) Directory() *Directory { // helm (../../chart.go:22:2)
 	q := r.query.Select("directory")
 
 	return new(Directory).WithGraphQLQuery(q)
@@ -412,115 +412,115 @@ type HelmChartInstallOpts struct {
 	//
 	// If set, the installation process deletes the installation on failure. Wait flag will be set automatically if atomic is used.
 	//
-	Atomic bool // helm (../../release.go:22:2)
+	Atomic bool // helm (../../release.go:23:2)
 	//
 	// Verify certificates of HTTPS-enabled servers using this CA bundle.
 	//
-	CaFile *File // helm (../../release.go:27:2)
+	CaFile *File // helm (../../release.go:28:2)
 	//
 	// Identify HTTPS client using this SSL certificate file.
 	//
-	CertFile *File // helm (../../release.go:32:2)
+	CertFile *File // helm (../../release.go:33:2)
 	//
 	// Create the release namespace if not present.
 	//
-	CreateNamespace bool // helm (../../release.go:37:2)
+	CreateNamespace bool // helm (../../release.go:38:2)
 	//
 	// Update dependencies if they are missing before installing the chart.
 	//
-	DependencyUpdate bool // helm (../../release.go:42:2)
+	DependencyUpdate bool // helm (../../release.go:43:2)
 	//
 	// Add a custom description.
 	//
-	Description string // helm (../../release.go:47:2)
+	Description string // helm (../../release.go:48:2)
 	//
 	// If set, the installation process will not validate rendered templates against the Kubernetes OpenAPI Schema.
 	//
-	DisableOpenapiValidation bool // helm (../../release.go:52:2)
+	DisableOpenapiValidation bool // helm (../../release.go:53:2)
 	//
 	// Enable DNS lookups when rendering templates.
 	//
-	EnableDNS bool // helm (../../release.go:62:2)
+	EnableDNS bool // helm (../../release.go:63:2)
 	//
 	// Force resource updates through a replacement strategy.
 	//
-	Force bool // helm (../../release.go:67:2)
+	Force bool // helm (../../release.go:68:2)
 	//
 	// Generate the name.
 	//
-	GenerateName bool // helm (../../release.go:72:2)
+	GenerateName bool // helm (../../release.go:73:2)
 	//
 	// Skip tls certificate checks for the chart download.
 	//
-	InsecureSkipTLSVerify bool // helm (../../release.go:82:2)
+	InsecureSkipTLSVerify bool // helm (../../release.go:83:2)
 	//
 	// Identify HTTPS client using this SSL key file.
 	//
-	KeyFile *Secret // helm (../../release.go:87:2)
+	KeyFile *Secret // helm (../../release.go:88:2)
 	//
 	// Labels that would be added to release metadata.
 	//
-	Labels []string // helm (../../release.go:92:2)
+	Labels []string // helm (../../release.go:93:2)
 	//
 	// Specify template used to name the release.
 	//
-	NameTemplate string // helm (../../release.go:97:2)
+	NameTemplate string // helm (../../release.go:98:2)
 	//
 	// Prevent hooks from running during install.
 	//
-	NoHooks bool // helm (../../release.go:102:2)
+	NoHooks bool // helm (../../release.go:103:2)
 	//
 	// Use insecure HTTP connections for the chart download.
 	//
-	PlainHTTP bool // helm (../../release.go:111:2)
+	PlainHTTP bool // helm (../../release.go:112:2)
 	//
 	// The path to an executable to be used for post rendering. If it exists in $PATH, the binary will be used, otherwise it will try to look for the executable at the given path.
 	//
-	PostRenderer string // helm (../../release.go:116:2)
+	PostRenderer string // helm (../../release.go:117:2)
 	//
 	// Arguments to the post-renderer.
 	//
-	PostRendererArgs []string // helm (../../release.go:121:2)
+	PostRendererArgs []string // helm (../../release.go:122:2)
 	//
 	// If set, render subchart notes along with the parent.
 	//
-	RenderSubchartNotes bool // helm (../../release.go:126:2)
+	RenderSubchartNotes bool // helm (../../release.go:127:2)
 	//
 	// Re-use the given name, only if that name is a deleted release which remains in the history. This is unsafe in production.
 	//
-	Replace bool // helm (../../release.go:131:2)
+	Replace bool // helm (../../release.go:132:2)
 	//
 	// If set, no CRDs will be installed. By default, CRDs are installed if not already present.
 	//
-	SkipCrds bool // helm (../../release.go:144:2)
+	SkipCrds bool // helm (../../release.go:145:2)
 	//
 	// Time to wait for any individual Kubernetes operation (like Jobs for hooks).
 	//
-	Timeout string // helm (../../release.go:149:2)
+	Timeout string // helm (../../release.go:150:2)
 	//
 	// Specify values in a YAML file.
 	//
-	Values []*File // helm (../../release.go:156:2)
+	Values []*File // helm (../../release.go:157:2)
 	//
 	// Verify the package before using it.
 	//
-	Verify bool // helm (../../release.go:161:2)
+	Verify bool // helm (../../release.go:162:2)
 	//
 	// If set, will wait until all Pods, PVCs, Services, and minimum number of Pods of a Deployment, StatefulSet, or ReplicaSet are in a ready state before marking the release as successful. It will wait for as long as timeout.
 	//
-	Wait bool // helm (../../release.go:166:2)
+	Wait bool // helm (../../release.go:167:2)
 	//
 	// If set and wait enabled, will wait until all Jobs have been completed before marking the release as successful. It will wait for as long as timeout.
 	//
-	WaitForJobs bool // helm (../../release.go:171:2)
+	WaitForJobs bool // helm (../../release.go:172:2)
 	//
 	// Namespace scope for this request.
 	//
-	Namespace string // helm (../../release.go:178:2)
+	Namespace string // helm (../../release.go:179:2)
 }
 
 // Install a Helm chart.
-func (r *HelmChart) Install(name string, opts ...HelmChartInstallOpts) *HelmRelease { // helm (../../release.go:13:1)
+func (r *HelmChart) Install(name string, opts ...HelmChartInstallOpts) *HelmRelease { // helm (../../release.go:14:1)
 	q := r.query.Select("install")
 	for i := len(opts) - 1; i >= 0; i-- {
 		// `atomic` optional argument
@@ -641,7 +641,7 @@ func (r *HelmChart) Install(name string, opts ...HelmChartInstallOpts) *HelmRele
 }
 
 // Lint a Helm chart.
-func (r *HelmChart) Lint() *Container { // helm (../../chart.go:28:1)
+func (r *HelmChart) Lint() *Container { // helm (../../chart.go:29:1)
 	q := r.query.Select("lint")
 
 	return new(Container).WithGraphQLQuery(q)
@@ -652,19 +652,19 @@ type HelmChartPackageOpts struct {
 	//
 	// Set the appVersion on the chart to this version.
 	//
-	AppVersion string // helm (../../chart.go:50:2)
+	AppVersion string // helm (../../chart.go:51:2)
 	//
 	// Set the version on the chart to this semver version.
 	//
-	Version string // helm (../../chart.go:55:2)
+	Version string // helm (../../chart.go:56:2)
 	//
 	// Update dependencies from "Chart.yaml" to dir "charts/" before packaging.
 	//
-	DependencyUpdate bool // helm (../../chart.go:60:2)
+	DependencyUpdate bool // helm (../../chart.go:61:2)
 }
 
 // Build a Helm chart package.
-func (r *HelmChart) Package(opts ...HelmChartPackageOpts) *HelmPackage { // helm (../../chart.go:44:1)
+func (r *HelmChart) Package(opts ...HelmChartPackageOpts) *HelmPackage { // helm (../../chart.go:45:1)
 	q := r.query.Select("package")
 	for i := len(opts) - 1; i >= 0; i-- {
 		// `appVersion` optional argument
@@ -694,7 +694,7 @@ func (r *HelmChart) AsNode() Node {
 }
 
 // A Helm chart package.
-type HelmPackage struct { // helm (../../chart.go:33:6)
+type HelmPackage struct { // helm (../../chart.go:34:6)
 	query *querybuilder.Selection
 	// refetchID is set when this object is built through a field marked
 	// @reevaluate: it fetches its ID on every use, so each use evaluates that
@@ -722,7 +722,7 @@ func (r *HelmPackage) WithGraphQLQuery(q *querybuilder.Selection) *HelmPackage {
 	}
 }
 
-func (r *HelmPackage) File() *File { // helm (../../chart.go:34:2)
+func (r *HelmPackage) File() *File { // helm (../../chart.go:35:2)
 	q := r.query.Select("file")
 
 	return new(File).WithGraphQLQuery(q)
@@ -788,115 +788,115 @@ type HelmPackageInstallOpts struct {
 	//
 	// If set, the installation process deletes the installation on failure. Wait flag will be set automatically if atomic is used.
 	//
-	Atomic bool // helm (../../release.go:241:2)
+	Atomic bool // helm (../../release.go:242:2)
 	//
 	// Verify certificates of HTTPS-enabled servers using this CA bundle.
 	//
-	CaFile *File // helm (../../release.go:246:2)
+	CaFile *File // helm (../../release.go:247:2)
 	//
 	// Identify HTTPS client using this SSL certificate file.
 	//
-	CertFile *File // helm (../../release.go:251:2)
+	CertFile *File // helm (../../release.go:252:2)
 	//
 	// Create the release namespace if not present.
 	//
-	CreateNamespace bool // helm (../../release.go:256:2)
+	CreateNamespace bool // helm (../../release.go:257:2)
 	//
 	// Update dependencies if they are missing before installing the chart.
 	//
-	DependencyUpdate bool // helm (../../release.go:261:2)
+	DependencyUpdate bool // helm (../../release.go:262:2)
 	//
 	// Add a custom description.
 	//
-	Description string // helm (../../release.go:266:2)
+	Description string // helm (../../release.go:267:2)
 	//
 	// If set, the installation process will not validate rendered templates against the Kubernetes OpenAPI Schema.
 	//
-	DisableOpenapiValidation bool // helm (../../release.go:271:2)
+	DisableOpenapiValidation bool // helm (../../release.go:272:2)
 	//
 	// Enable DNS lookups when rendering templates.
 	//
-	EnableDNS bool // helm (../../release.go:281:2)
+	EnableDNS bool // helm (../../release.go:282:2)
 	//
 	// Force resource updates through a replacement strategy.
 	//
-	Force bool // helm (../../release.go:286:2)
+	Force bool // helm (../../release.go:287:2)
 	//
 	// Generate the name.
 	//
-	GenerateName bool // helm (../../release.go:291:2)
+	GenerateName bool // helm (../../release.go:292:2)
 	//
 	// Skip tls certificate checks for the chart download.
 	//
-	InsecureSkipTLSVerify bool // helm (../../release.go:301:2)
+	InsecureSkipTLSVerify bool // helm (../../release.go:302:2)
 	//
 	// Identify HTTPS client using this SSL key file.
 	//
-	KeyFile *Secret // helm (../../release.go:306:2)
+	KeyFile *Secret // helm (../../release.go:307:2)
 	//
 	// Labels that would be added to release metadata.
 	//
-	Labels []string // helm (../../release.go:311:2)
+	Labels []string // helm (../../release.go:312:2)
 	//
 	// Specify template used to name the release.
 	//
-	NameTemplate string // helm (../../release.go:316:2)
+	NameTemplate string // helm (../../release.go:317:2)
 	//
 	// Prevent hooks from running during install.
 	//
-	NoHooks bool // helm (../../release.go:321:2)
+	NoHooks bool // helm (../../release.go:322:2)
 	//
 	// Use insecure HTTP connections for the chart download.
 	//
-	PlainHTTP bool // helm (../../release.go:330:2)
+	PlainHTTP bool // helm (../../release.go:331:2)
 	//
 	// The path to an executable to be used for post rendering. If it exists in $PATH, the binary will be used, otherwise it will try to look for the executable at the given path.
 	//
-	PostRenderer string // helm (../../release.go:335:2)
+	PostRenderer string // helm (../../release.go:336:2)
 	//
 	// Arguments to the post-renderer.
 	//
-	PostRendererArgs []string // helm (../../release.go:340:2)
+	PostRendererArgs []string // helm (../../release.go:341:2)
 	//
 	// If set, render subchart notes along with the parent.
 	//
-	RenderSubchartNotes bool // helm (../../release.go:345:2)
+	RenderSubchartNotes bool // helm (../../release.go:346:2)
 	//
 	// Re-use the given name, only if that name is a deleted release which remains in the history. This is unsafe in production.
 	//
-	Replace bool // helm (../../release.go:350:2)
+	Replace bool // helm (../../release.go:351:2)
 	//
 	// If set, no CRDs will be installed. By default, CRDs are installed if not already present.
 	//
-	SkipCrds bool // helm (../../release.go:363:2)
+	SkipCrds bool // helm (../../release.go:364:2)
 	//
 	// Time to wait for any individual Kubernetes operation (like Jobs for hooks).
 	//
-	Timeout string // helm (../../release.go:368:2)
+	Timeout string // helm (../../release.go:369:2)
 	//
 	// Specify values in a YAML file.
 	//
-	Values []*File // helm (../../release.go:375:2)
+	Values []*File // helm (../../release.go:376:2)
 	//
 	// Verify the package before using it.
 	//
-	Verify bool // helm (../../release.go:380:2)
+	Verify bool // helm (../../release.go:381:2)
 	//
 	// If set, will wait until all Pods, PVCs, Services, and minimum number of Pods of a Deployment, StatefulSet, or ReplicaSet are in a ready state before marking the release as successful. It will wait for as long as timeout.
 	//
-	Wait bool // helm (../../release.go:385:2)
+	Wait bool // helm (../../release.go:386:2)
 	//
 	// If set and wait enabled, will wait until all Jobs have been completed before marking the release as successful. It will wait for as long as timeout.
 	//
-	WaitForJobs bool // helm (../../release.go:390:2)
+	WaitForJobs bool // helm (../../release.go:391:2)
 	//
 	// Namespace scope for this request.
 	//
-	Namespace string // helm (../../release.go:397:2)
+	Namespace string // helm (../../release.go:398:2)
 }
 
 // Install a Helm chart.
-func (r *HelmPackage) Install(name string, opts ...HelmPackageInstallOpts) *HelmRelease { // helm (../../release.go:232:1)
+func (r *HelmPackage) Install(name string, opts ...HelmPackageInstallOpts) *HelmRelease { // helm (../../release.go:233:1)
 	q := r.query.Select("install")
 	for i := len(opts) - 1; i >= 0; i-- {
 		// `atomic` optional argument
@@ -1021,27 +1021,27 @@ type HelmPackagePublishOpts struct {
 	//
 	// Use insecure HTTP connections for the chart upload.
 	//
-	PlainHTTP bool // helm (../../chart.go:112:2)
+	PlainHTTP bool // helm (../../chart.go:113:2)
 	//
 	// Skip tls certificate checks for the chart upload.
 	//
-	InsecureSkipTLSVerify bool // helm (../../chart.go:117:2)
+	InsecureSkipTLSVerify bool // helm (../../chart.go:118:2)
 	//
 	// Verify certificates of HTTPS-enabled servers using this CA bundle.
 	//
-	CaFile *File // helm (../../chart.go:122:2)
+	CaFile *File // helm (../../chart.go:123:2)
 	//
 	// Identify registry client using this SSL certificate file.
 	//
-	CertFile *File // helm (../../chart.go:127:2)
+	CertFile *File // helm (../../chart.go:128:2)
 	//
 	// Identify registry client using this SSL key file.
 	//
-	KeyFile *Secret // helm (../../chart.go:132:2)
+	KeyFile *Secret // helm (../../chart.go:133:2)
 }
 
 // Publishes this Helm chart package to an OCI registry.
-func (r *HelmPackage) Publish(ctx context.Context, registry string, opts ...HelmPackagePublishOpts) error { // helm (../../chart.go:103:1)
+func (r *HelmPackage) Publish(ctx context.Context, registry string, opts ...HelmPackagePublishOpts) error { // helm (../../chart.go:104:1)
 	if r.publish != nil {
 		return nil
 	}
@@ -1074,7 +1074,7 @@ func (r *HelmPackage) Publish(ctx context.Context, registry string, opts ...Helm
 }
 
 // Mount a file as the kubeconfig file.
-func (r *HelmPackage) WithKubeconfigFile(file *File) *HelmPackage { // helm (../../chart.go:89:1)
+func (r *HelmPackage) WithKubeconfigFile(file *File) *HelmPackage { // helm (../../chart.go:90:1)
 	assertNotNil("file", file)
 	q := r.query.Select("withKubeconfigFile")
 	q = q.Arg("file", file)
@@ -1086,7 +1086,7 @@ func (r *HelmPackage) WithKubeconfigFile(file *File) *HelmPackage { // helm (../
 }
 
 // Mount a secret as the kubeconfig file.
-func (r *HelmPackage) WithKubeconfigSecret(secret *Secret) *HelmPackage { // helm (../../chart.go:96:1)
+func (r *HelmPackage) WithKubeconfigSecret(secret *Secret) *HelmPackage { // helm (../../chart.go:97:1)
 	assertNotNil("secret", secret)
 	q := r.query.Select("withKubeconfigSecret")
 	q = q.Arg("secret", secret)
@@ -1098,7 +1098,7 @@ func (r *HelmPackage) WithKubeconfigSecret(secret *Secret) *HelmPackage { // hel
 }
 
 // Add credentials for a registry.
-func (r *HelmPackage) WithRegistryAuth(address string, username string, secret *Secret) *HelmPackage { // helm (../../chart.go:75:1)
+func (r *HelmPackage) WithRegistryAuth(address string, username string, secret *Secret) *HelmPackage { // helm (../../chart.go:76:1)
 	assertNotNil("secret", secret)
 	q := r.query.Select("withRegistryAuth")
 	q = q.Arg("address", address)
@@ -1112,7 +1112,7 @@ func (r *HelmPackage) WithRegistryAuth(address string, username string, secret *
 }
 
 // Removes credentials for a registry.
-func (r *HelmPackage) WithoutRegistryAuth(address string) *HelmPackage { // helm (../../chart.go:82:1)
+func (r *HelmPackage) WithoutRegistryAuth(address string) *HelmPackage { // helm (../../chart.go:83:1)
 	q := r.query.Select("withoutRegistryAuth")
 	q = q.Arg("address", address)
 
@@ -1128,7 +1128,7 @@ func (r *HelmPackage) AsNode() Node {
 	return new(NodeClient).WithGraphQLQuery(r.query)
 }
 
-type HelmRelease struct { // helm (../../release.go:637:6)
+type HelmRelease struct { // helm (../../release.go:638:6)
 	query *querybuilder.Selection
 	// refetchID is set when this object is built through a field marked
 	// @reevaluate: it fetches its ID on every use, so each use evaluates that
@@ -1205,7 +1205,7 @@ func (r *HelmRelease) UnmarshalJSON(bs []byte) error {
 	return nil
 }
 
-func (r *HelmRelease) Name(ctx context.Context) (string, error) { // helm (../../release.go:638:2)
+func (r *HelmRelease) Name(ctx context.Context) (string, error) { // helm (../../release.go:639:2)
 	if r.name != nil {
 		return *r.name, nil
 	}
@@ -1217,7 +1217,7 @@ func (r *HelmRelease) Name(ctx context.Context) (string, error) { // helm (../..
 	return response, q.Execute(ctx)
 }
 
-func (r *HelmRelease) Namespace(ctx context.Context) (string, error) { // helm (../../release.go:639:2)
+func (r *HelmRelease) Namespace(ctx context.Context) (string, error) { // helm (../../release.go:640:2)
 	if r.namespace != nil {
 		return *r.namespace, nil
 	}
@@ -1234,19 +1234,19 @@ type HelmReleaseTestOpts struct {
 	//
 	// Specify tests by attribute (currently "name") using attribute=value syntax or '!attribute=value' to exclude a test.
 	//
-	Filter []string // helm (../../release.go:652:2)
+	Filter []string // helm (../../release.go:653:2)
 	//
 	// Dump the logs from test pods (this runs after all tests are complete, but before any cleanup).
 	//
-	Logs bool // helm (../../release.go:657:2)
+	Logs bool // helm (../../release.go:658:2)
 	//
 	// Time to wait for any individual Kubernetes operation (like Jobs for hooks) (default 5m0s).
 	//
-	Timeout string // helm (../../release.go:662:2)
+	Timeout string // helm (../../release.go:663:2)
 }
 
 // Run Helm tests.
-func (r *HelmRelease) Test(ctx context.Context, opts ...HelmReleaseTestOpts) (string, error) { // helm (../../release.go:646:1)
+func (r *HelmRelease) Test(ctx context.Context, opts ...HelmReleaseTestOpts) (string, error) { // helm (../../release.go:647:1)
 	if r.test != nil {
 		return *r.test, nil
 	}
@@ -1283,15 +1283,15 @@ type HelmOpts struct {
 	//
 	// Version (image tag) to use from the official image repository as a base container.
 	//
-	Version string // helm (../../main.go:27:2)
+	Version string // helm (../../main.go:29:2)
 	//
 	// Custom container to use as a base container.
 	//
-	Container *Container // helm (../../main.go:31:2)
+	Container *Container // helm (../../main.go:33:2)
 }
 
 // The package manager for Kubernetes.
-func (r *Query) Helm(opts ...HelmOpts) *Helm { // helm (../../main.go:24:1)
+func (r *Query) Helm(opts ...HelmOpts) *Helm { // helm (../../main.go:26:1)
 	q := r.query.Select("helm")
 	for i := len(opts) - 1; i >= 0; i-- {
 		// `version` optional argument

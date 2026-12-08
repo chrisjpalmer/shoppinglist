@@ -2,11 +2,12 @@ package main
 
 import (
 	"context"
-	"dagger/helm/internal/dagger"
 	"errors"
 	"path/filepath"
 	"strings"
 	"time"
+
+	core "dagger.io/dagger/core"
 )
 
 // Install a Helm chart.
@@ -24,12 +25,12 @@ func (c *Chart) Install(
 	// Verify certificates of HTTPS-enabled servers using this CA bundle.
 	//
 	// +optional
-	caFile *dagger.File,
+	caFile *core.File,
 
 	// Identify HTTPS client using this SSL certificate file.
 	//
 	// +optional
-	certFile *dagger.File,
+	certFile *core.File,
 
 	// Create the release namespace if not present.
 	//
@@ -84,7 +85,7 @@ func (c *Chart) Install(
 	// Identify HTTPS client using this SSL key file.
 	//
 	// +optional
-	keyFile *dagger.Secret,
+	keyFile *core.Secret,
 
 	// Labels that would be added to release metadata.
 	//
@@ -153,7 +154,7 @@ func (c *Chart) Install(
 	// Specify values in a YAML file.
 	//
 	// +optional
-	values []*dagger.File,
+	values []*core.File,
 
 	// Verify the package before using it.
 	//
@@ -187,7 +188,7 @@ func (c *Chart) Install(
 
 	container := c.Helm.container().
 		WithMountedDirectory(chartPath, c.Directory).
-		WithDirectory("/work/values", dag.Directory())
+		WithDirectory("/work/values", core.NewDirectory())
 
 	return install(
 		ctx,
@@ -243,12 +244,12 @@ func (p *Package) Install(
 	// Verify certificates of HTTPS-enabled servers using this CA bundle.
 	//
 	// +optional
-	caFile *dagger.File,
+	caFile *core.File,
 
 	// Identify HTTPS client using this SSL certificate file.
 	//
 	// +optional
-	certFile *dagger.File,
+	certFile *core.File,
 
 	// Create the release namespace if not present.
 	//
@@ -303,7 +304,7 @@ func (p *Package) Install(
 	// Identify HTTPS client using this SSL key file.
 	//
 	// +optional
-	keyFile *dagger.Secret,
+	keyFile *core.Secret,
 
 	// Labels that would be added to release metadata.
 	//
@@ -372,7 +373,7 @@ func (p *Package) Install(
 	// Specify values in a YAML file.
 	//
 	// +optional
-	values []*dagger.File,
+	values []*core.File,
 
 	// Verify the package before using it.
 	//
@@ -409,7 +410,7 @@ func (p *Package) Install(
 
 	container := p.Helm.container().
 		WithMountedFile(chartPath, p.File).
-		WithDirectory("/work/values", dag.Directory())
+		WithDirectory("/work/values", core.NewDirectory())
 
 	return install(
 		ctx,
@@ -458,11 +459,11 @@ func install(
 
 	name string,
 	chartPath string,
-	container *dagger.Container,
+	container *core.Container,
 
 	atomic bool,
-	caFile *dagger.File,
-	certFile *dagger.File,
+	caFile *core.File,
+	certFile *core.File,
 	createNamespace bool,
 	dependencyUpdate bool,
 	description string,
@@ -473,7 +474,7 @@ func install(
 	generateName bool,
 	// hideSecret bool,
 	insecureSkipTlsVerify bool,
-	keyFile *dagger.Secret,
+	keyFile *core.Secret,
 	labels []string,
 	nameTemplate string,
 	noHooks bool,
@@ -494,7 +495,7 @@ func install(
 	skipCrds bool,
 	timeout string,
 	// username
-	values []*dagger.File,
+	values []*core.File,
 	verify bool,
 	wait bool,
 	waitForJobs bool,
@@ -639,7 +640,7 @@ type Release struct {
 	Namespace string
 
 	// +private
-	Container *dagger.Container
+	Container *core.Container
 }
 
 // Run Helm tests.

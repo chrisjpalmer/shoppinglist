@@ -3,22 +3,24 @@ package main
 
 import (
 	"context"
-	"dagger/helm/internal/dagger"
+	registryconfig "dagger/helm/internal/dagger/clients/registry-config"
 	"fmt"
 	"path"
 	"path/filepath"
 	"strings"
 	"time"
+
+	"dagger.io/dagger/core"
 )
 
 // defaultImageRepository is used when no image is specified.
 const defaultImageRepository = "alpine/helm"
 
 type Helm struct {
-	Container *dagger.Container
+	Container *core.Container
 
 	// +private
-	RegistryConfig *dagger.RegistryConfig
+	RegistryConfig *registryconfig.RegistryConfig
 }
 
 func New(
@@ -28,14 +30,14 @@ func New(
 
 	// Custom container to use as a base container.
 	// +optional
-	container *dagger.Container,
+	container *core.Container,
 ) *Helm {
 	if container == nil {
 		if version == "" {
 			version = "latest"
 		}
 
-		container = dag.Container().From(fmt.Sprintf("%s:%s", defaultImageRepository, version))
+		container = core.NewContainer().From(fmt.Sprintf("%s:%s", defaultImageRepository, version))
 	}
 
 	container = container.
@@ -51,19 +53,19 @@ func New(
 	// Need to figure out if they are needed at all.
 	// Note: helm registry auth is stored in ~/.config/helm/registry/config.json (within helm config dir)
 	// ctr = ctr.
-	// 	WithMountedCache("/root/.cache/helm", dag.CacheVolume("helm-cache")).
-	// 	WithMountedCache("/root/.helm", dag.CacheVolume("helm-root")).
-	// 	WithMountedCache("/root/.config/helm", dag.CacheVolume("helm-config"))
+	// 	WithMountedCache("/root/.cache/helm", core.NewCacheVolume("helm-cache")).
+	// 	WithMountedCache("/root/.helm", core.NewCacheVolume("helm-root")).
+	// 	WithMountedCache("/root/.config/helm", core.NewCacheVolume("helm-config"))
 
 	return &Helm{
 		Container:      container,
-		RegistryConfig: dag.RegistryConfig(),
+		RegistryConfig: registryconfig.New(),
 	}
 }
 
 // use container for actions that need registry credentials
-func (m *Helm) container() *dagger.Container {
-	return m.Container.With(func(c *dagger.Container) *dagger.Container {
+func (m *Helm) container() *core.Container {
+	return m.Container.With(func(c *core.Container) *core.Container {
 		return c.WithMountedSecret("/root/.config/helm/registry/config.json", m.RegistryConfig.Secret())
 	})
 
@@ -73,7 +75,7 @@ func (m *Helm) container() *dagger.Container {
 // Add credentials for a registry.
 //
 // Note: WithRegistryAuth overrides any previous or subsequent calls to Login/Logout.
-func (m *Helm) WithRegistryAuth(address string, username string, secret *dagger.Secret) *Helm {
+func (m *Helm) WithRegistryAuth(address string, username string, secret *core.Secret) *Helm {
 	m.RegistryConfig = m.RegistryConfig.WithRegistryAuth(address, username, secret)
 
 	return m
@@ -87,7 +89,7 @@ func (m *Helm) WithoutRegistryAuth(address string) *Helm {
 }
 
 // Mount a file as the kubeconfig file.
-func (m *Helm) WithKubeconfigFile(file *dagger.File) *Helm {
+func (m *Helm) WithKubeconfigFile(file *core.File) *Helm {
 	m.Container = m.Container.
 		WithoutEnvVariable("KUBECONFIG").
 		WithMountedFile("/root/.kube/config", file)
@@ -96,7 +98,7 @@ func (m *Helm) WithKubeconfigFile(file *dagger.File) *Helm {
 }
 
 // Mount a secret as the kubeconfig file.
-func (m *Helm) WithKubeconfigSecret(secret *dagger.Secret) *Helm {
+func (m *Helm) WithKubeconfigSecret(secret *core.Secret) *Helm {
 	m.Container = m.Container.
 		WithoutEnvVariable("KUBECONFIG").
 		WithMountedSecret("/root/.kube/config", secret)
@@ -123,8 +125,8 @@ func (m *Helm) Lint(
 	ctx context.Context,
 
 	// A directory containing a Helm chart.
-	chart *dagger.Directory,
-) (*dagger.Container, error) {
+	chart *core.Directory,
+) (*core.Container, error) {
 	chartMetadata, err := getChartMetadata(ctx, chart)
 	if err != nil {
 		return nil, err
@@ -151,7 +153,7 @@ func (m *Helm) Package(
 	ctx context.Context,
 
 	// A directory containing a Helm chart.
-	chart *dagger.Directory,
+	chart *core.Directory,
 
 	// Set the appVersion on the chart to this version.
 	//
@@ -167,7 +169,7 @@ func (m *Helm) Package(
 	//
 	// +optional
 	dependencyUpdate bool,
-) (*dagger.File, error) {
+) (*core.File, error) {
 	chartMetadata, err := getChartMetadata(ctx, chart)
 	if err != nil {
 		return nil, err
@@ -221,7 +223,7 @@ func (m *Helm) Login(
 	username string,
 
 	// Registry password.
-	password *dagger.Secret,
+	password *core.Secret,
 
 	// Allow connections to TLS registry without certs.
 	//
@@ -268,7 +270,7 @@ func (m *Helm) Push(
 	ctx context.Context,
 
 	// Packaged Helm chart.
-	pkg *dagger.File,
+	pkg *core.File,
 
 	// OCI registry to push to (including the path except the chart name).
 	registry string,
@@ -286,17 +288,17 @@ func (m *Helm) Push(
 	// Verify certificates of HTTPS-enabled servers using this CA bundle.
 	//
 	// +optional
-	caFile *dagger.File,
+	caFile *core.File,
 
 	// Identify registry client using this SSL certificate file.
 	//
 	// +optional
-	certFile *dagger.File,
+	certFile *core.File,
 
 	// Identify registry client using this SSL key file.
 	//
 	// +optional
-	keyFile *dagger.Secret,
+	keyFile *core.Secret,
 ) error {
 	const workdir = "/work"
 

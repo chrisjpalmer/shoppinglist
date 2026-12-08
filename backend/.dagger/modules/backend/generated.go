@@ -2,19 +2,20 @@ package main
 
 import (
 	"context"
-	"dagger/backend/internal/dagger"
 	"fmt"
+
+	core "dagger.io/dagger/core"
 )
 
 // GenerateProtos - generate protobuf codegen from .proto files
 // +generate
-func (m *Backend) GenerateProtos() *dagger.Changeset {
-	gen := dag.Container().
+func (m *Backend) GenerateProtos() *core.Changeset {
+	gen := core.NewContainer().
 		From("bufbuild/buf:1.65.0").
 		WithExec([]string{"apk", "add", "--no-cache", "protobuf-dev"}).
 		WithWorkdir("workdir").
 		WithDirectory("proto", m.Src.Directory("proto")).
-		WithFiles(".", []*dagger.File{m.Src.File("buf.yaml"), m.Src.File("buf.gen.yaml")}).
+		WithFiles(".", []*core.File{m.Src.File("buf.yaml"), m.Src.File("buf.gen.yaml")}).
 		WithExec([]string{"buf", "generate"}).
 		Directory("genpb")
 
@@ -23,13 +24,13 @@ func (m *Backend) GenerateProtos() *dagger.Changeset {
 
 // GenerateSqlc - generate sqlc codegen from .sql files
 // +generate
-func (m *Backend) GenerateSqlc() *dagger.Changeset {
-	gensql := dag.Container().
+func (m *Backend) GenerateSqlc() *core.Changeset {
+	gensql := core.NewContainer().
 		From("sqlc/sqlc:1.29.0").
 		WithWorkdir("workdir").
 		WithDirectory("sql", m.Src.Directory("sql")).
 		WithFile("sqlc.yaml", m.Src.File("sqlc.yaml")).
-		WithExec([]string{"generate"}, dagger.ContainerWithExecOpts{UseEntrypoint: true}).
+		WithExec([]string{"generate"}, core.ContainerWithExecOpts{UseEntrypoint: true}).
 		Directory("gensql")
 
 	return m.RootSrc.WithDirectory("backend/gensql", gensql).Changes(m.RootSrc)
@@ -37,7 +38,7 @@ func (m *Backend) GenerateSqlc() *dagger.Changeset {
 
 // GenerateTempl - generate templ codegen from .templ files
 // +generate
-func (m *Backend) GenerateTempl(ctx context.Context) (*dagger.Changeset, error) {
+func (m *Backend) GenerateTempl(ctx context.Context) (*core.Changeset, error) {
 	ctr, err := m.buildCtr(ctx)
 	if err != nil {
 		return nil, fmt.Errorf("error getting build container: %w", err)
@@ -48,6 +49,6 @@ func (m *Backend) GenerateTempl(ctx context.Context) (*dagger.Changeset, error) 
 	return m.RootSrc.WithDirectory("backend", gen).Changes(m.RootSrc), nil
 }
 
-func withTemplGenerate(ctr *dagger.Container) *dagger.Container {
+func withTemplGenerate(ctr *core.Container) *core.Container {
 	return ctr.WithExec([]string{"go", "tool", "templ", "generate"})
 }

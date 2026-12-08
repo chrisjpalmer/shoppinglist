@@ -36,14 +36,14 @@ func (r *Frontend) BuildCheck() *Check { // frontend (../../main.go:46:1)
 }
 
 // FrontendService - runs the frontend service inside a container
-func (r *Frontend) FrontendService() *Service { // frontend (../../service.go:25:1)
+func (r *Frontend) FrontendService() *Service { // frontend (../../service.go:26:1)
 	q := r.query.Select("frontendService")
 
 	return new(Service).WithGraphQLQuery(q)
 }
 
 // GenerateProtos - generate protobuf codegen from .proto files
-func (r *Frontend) GenerateProtos() *Changeset { // frontend (../../generated.go:9:1)
+func (r *Frontend) GenerateProtos() *Changeset { // frontend (../../generated.go:7:1)
 	q := r.query.Select("generateProtos")
 
 	return new(Changeset).WithGraphQLQuery(q)

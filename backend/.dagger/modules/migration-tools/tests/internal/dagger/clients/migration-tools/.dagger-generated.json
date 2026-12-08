@@ -2,6 +2,6 @@
   "version": 1,
   "files": {
     "dagger.gen.go": "f86bc132b28945d422f5ad951c55f23640dfa504fb1a620f215fa3bbadd9c8a5",
-    "migration-tools.gen.go": "3dda9adccb6de5d072a521ec8845d9f40eaa4e9fd2b64bf46591dcccec8b7295"
+    "migration-tools.gen.go": "cd39e17e205e28f3e558883018ac825d6b560172252f9290c48b1ef8cd38884a"
   }
 }

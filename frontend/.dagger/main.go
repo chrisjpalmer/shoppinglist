@@ -16,9 +16,9 @@ package main
 
 import (
 	"context"
-	"dagger/frontend/internal/dagger"
 	"fmt"
 
+	core "dagger.io/dagger/core"
 	telemetry "github.com/dagger/otel-go"
 	"golang.org/x/sync/errgroup"
 )
@@ -29,22 +29,22 @@ const (
 
 type Frontend struct {
 	// +private
-	RootSrc *dagger.Directory
-	Src     *dagger.Directory
+	RootSrc *core.Directory
+	Src     *core.Directory
 }
 
 func New(
-	ws *dagger.Workspace,
+	ws *core.Workspace,
 ) *Frontend {
 	return &Frontend{
-		RootSrc: ws.Directory("/", dagger.WorkspaceDirectoryOpts{Gitignore: true}),
-		Src:     ws.Directory("/frontend", dagger.WorkspaceDirectoryOpts{Gitignore: true}),
+		RootSrc: ws.Directory("/", core.WorkspaceDirectoryOpts{Gitignore: true}),
+		Src:     ws.Directory("/frontend", core.WorkspaceDirectoryOpts{Gitignore: true}),
 	}
 }
 
 // +check
 func (m *Frontend) BuildCheck(ctx context.Context) error {
-	plt, err := dag.DefaultPlatform(ctx)
+	plt, err := core.DefaultPlatform(ctx)
 	if err != nil {
 		return err
 	}
@@ -60,8 +60,8 @@ func (m *Frontend) BuildCheck(ctx context.Context) error {
 
 func (m *Frontend) build(
 	ctx context.Context,
-	platform dagger.Platform,
-) (_ *dagger.Container, rerr error) {
+	platform core.Platform,
+) (_ *core.Container, rerr error) {
 	ctx, span := Tracer().Start(ctx, "build: "+string(platform))
 	defer telemetry.EndWithCause(span, &rerr)
 
@@ -70,22 +70,22 @@ func (m *Frontend) build(
 		WithExec([]string{"npm", "run", "build"}).
 		Directory("build")
 
-	return dag.Container(dagger.ContainerOpts{
+	return core.NewContainer(core.ContainerOpts{
 		Platform: platform,
 	}).
 		From(nodeVersion).
-		WithMountedCache("/root/.npm", dag.CacheVolume("npm-build-cache")).
+		WithMountedCache("/root/.npm", core.NewCacheVolume("npm-build-cache")).
 		WithWorkdir("/app").
-		WithFiles(".", []*dagger.File{m.Src.File("package.json"), m.Src.File("package-lock.json")}).
+		WithFiles(".", []*core.File{m.Src.File("package.json"), m.Src.File("package-lock.json")}).
 		WithExec([]string{"npm", "install", "--omit=dev"}).
 		WithDirectory("build", build).
 		WithEntrypoint([]string{"node", "build"}).Sync(ctx)
 }
 
-func (m *Frontend) buildCtr() *dagger.Container {
-	return dag.Container().
+func (m *Frontend) buildCtr() *core.Container {
+	return core.NewContainer().
 		From(nodeVersion).
-		WithMountedCache("/root/.npm", dag.CacheVolume("npm-build-cache")).
+		WithMountedCache("/root/.npm", core.NewCacheVolume("npm-build-cache")).
 		WithWorkdir("/app").
 		WithDirectory(".", m.RootSrc).
 		WithWorkdir("frontend")
@@ -95,11 +95,11 @@ func (m *Frontend) buildCtr() *dagger.Container {
 func (m *Frontend) Publish(
 	ctx context.Context,
 	tag string,
-	registryPassword *dagger.Secret,
+	registryPassword *core.Secret,
 ) error {
-	plats := []dagger.Platform{"linux/arm64", "linux/amd64"}
+	plats := []core.Platform{"linux/arm64", "linux/amd64"}
 
-	ctrs := make([]*dagger.Container, len(plats))
+	ctrs := make([]*core.Container, len(plats))
 
 	errg, gctx := errgroup.WithContext(ctx)
 
@@ -120,9 +120,9 @@ func (m *Frontend) Publish(
 		return err
 	}
 
-	_, err := dag.Container().
+	_, err := core.NewContainer().
 		WithRegistryAuth("ghcr.io", "USERNAME", registryPassword).
-		Publish(ctx, fmt.Sprintf("ghcr.io/chrisjpalmer/shoppinglist/frontend:%s", tag), dagger.ContainerPublishOpts{
+		Publish(ctx, fmt.Sprintf("ghcr.io/chrisjpalmer/shoppinglist/frontend:%s", tag), core.ContainerPublishOpts{
 			PlatformVariants: ctrs,
 		})
 
