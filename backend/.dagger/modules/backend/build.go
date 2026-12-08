@@ -2,17 +2,18 @@ package main
 
 import (
 	"context"
-	"dagger/backend/internal/dagger"
+	migrationtools "dagger/backend/internal/dagger/clients/migration-tools"
 	"fmt"
 	"strings"
 
+	"dagger.io/dagger/core"
 	telemetry "github.com/dagger/otel-go"
 	"golang.org/x/mod/modfile"
 )
 
 // +check
 func (m *Backend) BuildCheck(ctx context.Context) error {
-	plt, err := dag.DefaultPlatform(ctx)
+	plt, err := core.DefaultPlatform(ctx)
 	if err != nil {
 		return err
 	}
@@ -26,7 +27,7 @@ func (m *Backend) BuildCheck(ctx context.Context) error {
 	return err
 }
 
-func (m *Backend) build(ctx context.Context, platform dagger.Platform) (_ *dagger.Container, rerr error) {
+func (m *Backend) build(ctx context.Context, platform core.Platform) (_ *core.Container, rerr error) {
 	ctx, span := Tracer().Start(ctx, "build: "+string(platform))
 	defer telemetry.EndWithCause(span, &rerr)
 
@@ -41,34 +42,34 @@ func (m *Backend) build(ctx context.Context, platform dagger.Platform) (_ *dagge
 		WithExec([]string{"go", "build", "-o", "backend", "."}).
 		File("backend")
 
-	appCtr := dag.Container(dagger.ContainerOpts{
+	appCtr := core.NewContainer(core.ContainerOpts{
 		Platform: platform,
 	}).From("alpine:latest")
 
-	appCtr = dag.MigrationTools().InstallMigrationTools(appCtr)
+	appCtr = migrationtools.New().InstallMigrationTools(appCtr)
 
 	appCtr = appCtr.WithWorkdir("/app").
 		WithFile("backend", backend).
 		WithEntrypoint([]string{"./backend"})
 
-	appCtr = dag.MigrationTools().MountSchemaSQL(appCtr, m.RootSrc.File(schemaPath))
+	appCtr = migrationtools.New().MountSchemaSQL(appCtr, m.RootSrc.File(schemaPath))
 
 	return appCtr.Sync(ctx)
 }
 
-func arch(platform dagger.Platform) string {
+func arch(platform core.Platform) string {
 	return strings.Split(string(platform), "/")[1]
 }
 
-func (m *Backend) buildCtr(ctx context.Context) (*dagger.Container, error) {
+func (m *Backend) buildCtr(ctx context.Context) (*core.Container, error) {
 	ver, err := m.goVersion(ctx)
 	if err != nil {
 		return nil, fmt.Errorf("error getting go version: %w", err)
 	}
 
-	return dag.Container().
+	return core.NewContainer().
 		From("golang:"+ver).
-		WithMountedCache("/go/pkg/mod", dag.CacheVolume("go-cache")).
+		WithMountedCache("/go/pkg/mod", core.NewCacheVolume("go-cache")).
 		WithEnvVariable("CGO_ENABLED", "0").
 		WithWorkdir("/src").
 		WithDirectory("/src", m.Src), nil

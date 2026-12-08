@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	migrationtools "dagger/backend/internal/dagger/clients/migration-tools"
 )
 
 const schemaPath = "backend/sql/schema.sql"
@@ -16,5 +17,5 @@ func (m *Backend) MigrateCheck(ctx context.Context) error {
 
 	newsql := m.RootSrc.File(schemaPath)
 
-	return dag.MigrationTools().CheckMigrationValid(ctx, prevsql, newsql)
+	return migrationtools.New().CheckMigrationValid(ctx, prevsql, newsql)
 }

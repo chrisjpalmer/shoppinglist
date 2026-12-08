@@ -30,7 +30,7 @@ func (r *Backend) WithGraphQLQuery(q *querybuilder.Selection) *Backend {
 }
 
 // BackendService - runs the backend service inside a container
-func (r *Backend) BackendService(ws *Workspace) *Service { // backend (../../service.go:17:1)
+func (r *Backend) BackendService(ws *Workspace) *Service { // backend (../../service.go:18:1)
 	assertNotNil("ws", ws)
 	q := r.query.Select("backendService")
 	q = q.Arg("ws", ws)
@@ -38,35 +38,35 @@ func (r *Backend) BackendService(ws *Workspace) *Service { // backend (../../ser
 	return new(Service).WithGraphQLQuery(q)
 }
 
-func (r *Backend) BuildCheck() *Check { // backend (../../build.go:14:1)
+func (r *Backend) BuildCheck() *Check { // backend (../../build.go:15:1)
 	q := r.query.Select("buildCheck")
 
 	return new(Check).WithGraphQLQuery(q)
 }
 
 // GenerateProtos - generate protobuf codegen from .proto files
-func (r *Backend) GenerateProtos() *Changeset { // backend (../../generated.go:11:1)
+func (r *Backend) GenerateProtos() *Changeset { // backend (../../generated.go:12:1)
 	q := r.query.Select("generateProtos")
 
 	return new(Changeset).WithGraphQLQuery(q)
 }
 
 // GenerateSqlc - generate sqlc codegen from .sql files
-func (r *Backend) GenerateSqlc() *Changeset { // backend (../../generated.go:26:1)
+func (r *Backend) GenerateSqlc() *Changeset { // backend (../../generated.go:27:1)
 	q := r.query.Select("generateSqlc")
 
 	return new(Changeset).WithGraphQLQuery(q)
 }
 
 // GenerateTailwind generates the maintw.css file using tailwindcss
-func (r *Backend) GenerateTailwind() *Changeset { // backend (../../generated_tailwind.go:12:1)
+func (r *Backend) GenerateTailwind() *Changeset { // backend (../../generated_tailwind.go:13:1)
 	q := r.query.Select("generateTailwind")
 
 	return new(Changeset).WithGraphQLQuery(q)
 }
 
 // GenerateTempl - generate templ codegen from .templ files
-func (r *Backend) GenerateTempl() *Changeset { // backend (../../generated.go:40:1)
+func (r *Backend) GenerateTempl() *Changeset { // backend (../../generated.go:41:1)
 	q := r.query.Select("generateTempl")
 
 	return new(Changeset).WithGraphQLQuery(q)
@@ -129,7 +129,7 @@ func (r *Backend) UnmarshalJSON(bs []byte) error {
 
 // MigrateCheck - checks whether the previous schema on the master branch
 // can be successfully migrated to the new schema
-func (r *Backend) MigrateCheck() *Check { // backend (../../migrate.go:14:1)
+func (r *Backend) MigrateCheck() *Check { // backend (../../migrate.go:15:1)
 	q := r.query.Select("migrateCheck")
 
 	return new(Check).WithGraphQLQuery(q)

@@ -38,13 +38,13 @@ type Entrypoint implements ModuleEntrypoint {
         .withFunction(
           function("FrontendService", typeDef.withObject("Service"))
             .withDescription("FrontendService - runs the frontend service inside a container")
-            .withSourceMap(sourceMap("service.go", 25, 1))
+            .withSourceMap(sourceMap("service.go", 26, 1))
             .withUp
         )
         .withFunction(
           function("GenerateProtos", typeDef.withObject("Changeset"))
             .withDescription("GenerateProtos - generate protobuf codegen from .proto files")
-            .withSourceMap(sourceMap("generated.go", 9, 1))
+            .withSourceMap(sourceMap("generated.go", 7, 1))
             .withGenerator
         )
         .withFunction(

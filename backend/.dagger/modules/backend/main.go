@@ -16,25 +16,25 @@ package main
 
 import (
 	"context"
-	"dagger/backend/internal/dagger"
 	"fmt"
 
+	core "dagger.io/dagger/core"
 	"golang.org/x/sync/errgroup"
 )
 
 type Backend struct {
 	// +private
-	RootSrc *dagger.Directory
+	RootSrc *core.Directory
 	// +private
-	Src *dagger.Directory
+	Src *core.Directory
 }
 
 func New(
-	ws *dagger.Workspace,
+	ws *core.Workspace,
 ) *Backend {
 	return &Backend{
-		RootSrc: ws.Directory("/", dagger.WorkspaceDirectoryOpts{Gitignore: true}),
-		Src:     ws.Directory("/backend", dagger.WorkspaceDirectoryOpts{Gitignore: true}),
+		RootSrc: ws.Directory("/", core.WorkspaceDirectoryOpts{Gitignore: true}),
+		Src:     ws.Directory("/backend", core.WorkspaceDirectoryOpts{Gitignore: true}),
 	}
 }
 
@@ -42,11 +42,11 @@ func New(
 func (m *Backend) Publish(
 	ctx context.Context,
 	tag string,
-	registryPassword *dagger.Secret,
+	registryPassword *core.Secret,
 ) error {
-	plats := []dagger.Platform{"linux/arm64", "linux/amd64"}
+	plats := []core.Platform{"linux/arm64", "linux/amd64"}
 
-	ctrs := make([]*dagger.Container, len(plats))
+	ctrs := make([]*core.Container, len(plats))
 
 	errg, gctx := errgroup.WithContext(ctx)
 
@@ -67,9 +67,9 @@ func (m *Backend) Publish(
 		return err
 	}
 
-	_, err := dag.Container().
+	_, err := core.NewContainer().
 		WithRegistryAuth("ghcr.io", "USERNAME", registryPassword).
-		Publish(ctx, fmt.Sprintf("ghcr.io/chrisjpalmer/shoppinglist/backend:%s", tag), dagger.ContainerPublishOpts{
+		Publish(ctx, fmt.Sprintf("ghcr.io/chrisjpalmer/shoppinglist/backend:%s", tag), core.ContainerPublishOpts{
 			PlatformVariants: ctrs,
 		})
 

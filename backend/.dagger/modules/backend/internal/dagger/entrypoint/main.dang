@@ -33,43 +33,43 @@ type Entrypoint implements ModuleEntrypoint {
         .withFunction(
           function("BackendService", typeDef.withObject("Service"))
             .withDescription("BackendService - runs the backend service inside a container")
-            .withSourceMap(sourceMap("service.go", 17, 1))
+            .withSourceMap(sourceMap("service.go", 18, 1))
             .withUp
-            .withArg("ws", typeDef.withObject("Workspace"), sourceMap: sourceMap("service.go", 17, 55))
+            .withArg("ws", typeDef.withObject("Workspace"), sourceMap: sourceMap("service.go", 18, 55))
         )
         .withFunction(
           function("BuildCheck", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
-            .withSourceMap(sourceMap("build.go", 14, 1))
+            .withSourceMap(sourceMap("build.go", 15, 1))
             .withCheck
         )
         .withFunction(
           function("GenerateProtos", typeDef.withObject("Changeset"))
             .withDescription("GenerateProtos - generate protobuf codegen from .proto files")
-            .withSourceMap(sourceMap("generated.go", 11, 1))
+            .withSourceMap(sourceMap("generated.go", 12, 1))
             .withGenerator
         )
         .withFunction(
           function("GenerateSqlc", typeDef.withObject("Changeset"))
             .withDescription("GenerateSqlc - generate sqlc codegen from .sql files")
-            .withSourceMap(sourceMap("generated.go", 26, 1))
+            .withSourceMap(sourceMap("generated.go", 27, 1))
             .withGenerator
         )
         .withFunction(
           function("GenerateTailwind", typeDef.withObject("Changeset"))
             .withDescription("GenerateTailwind generates the maintw.css file using tailwindcss")
-            .withSourceMap(sourceMap("generated_tailwind.go", 12, 1))
+            .withSourceMap(sourceMap("generated_tailwind.go", 13, 1))
             .withGenerator
         )
         .withFunction(
           function("GenerateTempl", typeDef.withObject("Changeset"))
             .withDescription("GenerateTempl - generate templ codegen from .templ files")
-            .withSourceMap(sourceMap("generated.go", 40, 1))
+            .withSourceMap(sourceMap("generated.go", 41, 1))
             .withGenerator
         )
         .withFunction(
           function("MigrateCheck", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("MigrateCheck - checks whether the previous schema on the master branch\ncan be successfully migrated to the new schema")
-            .withSourceMap(sourceMap("migrate.go", 14, 1))
+            .withSourceMap(sourceMap("migrate.go", 15, 1))
             .withCheck
         )
         .withFunction(

@@ -2,8 +2,9 @@ package main
 
 import (
 	"context"
-	"dagger/backend/internal/dagger"
 	"fmt"
+
+	"dagger.io/dagger/core"
 )
 
 const (
@@ -14,8 +15,8 @@ const (
 
 // BackendService - runs the backend service inside a container
 // +up
-func (m *Backend) BackendService(ctx context.Context, ws *dagger.Workspace) (*dagger.Service, error) {
-	plt, err := dag.DefaultPlatform(ctx)
+func (m *Backend) BackendService(ctx context.Context, ws *core.Workspace) (*core.Service, error) {
+	plt, err := core.DefaultPlatform(ctx)
 	if err != nil {
 		return nil, err
 	}
@@ -28,5 +29,5 @@ func (m *Backend) BackendService(ctx context.Context, ws *dagger.Workspace) (*da
 	return ctr.
 		WithMountedDirectory("local", ws.Directory("/backend/local")).
 		WithExposedPort(localBackendPort).
-		AsService(dagger.ContainerAsServiceOpts{UseEntrypoint: true}), nil
+		AsService(core.ContainerAsServiceOpts{UseEntrypoint: true}), nil
 }

@@ -9,7 +9,7 @@ import (
 	"github.com/dagger/querybuilder"
 )
 
-type MigrationTools struct { // migration-tools (../../main.go:11:6)
+type MigrationTools struct { // migration-tools (../../main.go:12:6)
 	query *querybuilder.Selection
 	// refetchID is set when this object is built through a field marked
 	// @reevaluate: it fetches its ID on every use, so each use evaluates that
@@ -30,7 +30,7 @@ func (r *MigrationTools) WithGraphQLQuery(q *querybuilder.Selection) *MigrationT
 }
 
 // CheckMigrationValid - checks whether a migration from the previous schema to the new schema succeeds.
-func (r *MigrationTools) CheckMigrationValid(ctx context.Context, prevSchemaSql *File, newSchemaSql *File) error { // migration-tools (../../main.go:20:1)
+func (r *MigrationTools) CheckMigrationValid(ctx context.Context, prevSchemaSql *File, newSchemaSql *File) error { // migration-tools (../../main.go:21:1)
 	assertNotNil("prevSchemaSql", prevSchemaSql)
 	assertNotNil("newSchemaSql", newSchemaSql)
 	if r.checkMigrationValid != nil {
@@ -99,7 +99,7 @@ func (r *MigrationTools) UnmarshalJSON(bs []byte) error {
 }
 
 // InstallMigrationTools - installs the migration tools into the specified container
-func (r *MigrationTools) InstallMigrationTools(ctr *Container) *Container { // migration-tools (../../main.go:48:1)
+func (r *MigrationTools) InstallMigrationTools(ctr *Container) *Container { // migration-tools (../../main.go:49:1)
 	assertNotNil("ctr", ctr)
 	q := r.query.Select("installMigrationTools")
 	q = q.Arg("ctr", ctr)
@@ -108,7 +108,7 @@ func (r *MigrationTools) InstallMigrationTools(ctr *Container) *Container { // m
 }
 
 // MigrateDatabase - migrates the passed in database, to the provided schema and returns it
-func (r *MigrationTools) MigrateDatabase(db *File, schemaSql *File) *File { // migration-tools (../../main.go:15:1)
+func (r *MigrationTools) MigrateDatabase(db *File, schemaSql *File) *File { // migration-tools (../../main.go:16:1)
 	assertNotNil("db", db)
 	assertNotNil("schemaSql", schemaSql)
 	q := r.query.Select("migrateDatabase")
@@ -119,7 +119,7 @@ func (r *MigrationTools) MigrateDatabase(db *File, schemaSql *File) *File { // m
 }
 
 // MountSchemaSQL - installs the migration sql into the expected location
-func (r *MigrationTools) MountSchemaSQL(ctr *Container, schemaSql *File) *Container { // migration-tools (../../main.go:60:1)
+func (r *MigrationTools) MountSchemaSQL(ctr *Container, schemaSql *File) *Container { // migration-tools (../../main.go:61:1)
 	assertNotNil("ctr", ctr)
 	assertNotNil("schemaSql", schemaSql)
 	q := r.query.Select("mountSchemaSql")

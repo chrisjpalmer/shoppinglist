@@ -2,14 +2,15 @@ package main
 
 import (
 	"context"
-	"dagger/backend/internal/dagger"
 	"fmt"
 	"strings"
+
+	core "dagger.io/dagger/core"
 )
 
 // GenerateTailwind generates the maintw.css file using tailwindcss
 // +generate
-func (m *Backend) GenerateTailwind(ctx context.Context) (*dagger.Changeset, error) {
+func (m *Backend) GenerateTailwind(ctx context.Context) (*core.Changeset, error) {
 	tw, err := m.tailwind(ctx)
 	if err != nil {
 		return nil, fmt.Errorf("error building tailwind container: %w", err)
@@ -22,15 +23,15 @@ func (m *Backend) GenerateTailwind(ctx context.Context) (*dagger.Changeset, erro
 	return m.Src.WithFile("shopping/assets/maintw.css", maintw).Changes(m.Src), nil
 }
 
-func (m *Backend) tailwind(ctx context.Context) (*dagger.Container, error) {
+func (m *Backend) tailwind(ctx context.Context) (*core.Container, error) {
 	nodeVer, err := m.nodeVersion(ctx)
 	if err != nil {
 		return nil, err
 	}
 
-	return dag.Container().
+	return core.NewContainer().
 		From("node:"+nodeVer).
-		WithMountedCache("/root/.npm", dag.CacheVolume("npm-tailwind-cache")).
+		WithMountedCache("/root/.npm", core.NewCacheVolume("npm-tailwind-cache")).
 		WithDirectory("/src", m.Src).
 		WithWorkdir("/src/shopping/tailwind").
 		WithExec([]string{"npm", "install"}), nil

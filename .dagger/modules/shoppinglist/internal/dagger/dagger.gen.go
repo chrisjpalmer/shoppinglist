@@ -3,9 +3,6 @@ package dagger
 
 import (
 	"context"
-	dep0 "dagger/shoppinglist/internal/dagger/clients/backend"
-	dep1 "dagger/shoppinglist/internal/dagger/clients/frontend"
-	dep2 "dagger/shoppinglist/internal/dagger/clients/helm"
 	"fmt"
 	"reflect"
 	"runtime"
@@ -20,23 +17,14 @@ import (
 
 type Directory = core.Directory
 type File = core.File
-type HelmPackageInstallOpts = dep2.HelmPackageInstallOpts
 type ID = core.ID
 type Node = core.Node
 type Secret = core.Secret
 type Workspace = core.Workspace
 type WorkspaceDirectoryOpts = core.WorkspaceDirectoryOpts
-type dep0Client = dep0.Client
-type dep1Client = dep1.Client
-type dep2Client = dep2.Client
 
 // Client borrows a shared connection. Its API contains only the bound module.
-type Client struct {
-	*Query
-	*dep0Client
-	*dep1Client
-	*dep2Client
-}
+type Client struct{ *Query }
 type Query struct {
 	query     *querybuilder.Selection
 	refetchID bool
@@ -59,7 +47,7 @@ func Connect(connections ...*dagger.Client) *Client {
 		connection = connections[0]
 	}
 	q := querybuilder.Query().Client(defaultOrExplicit(connection))
-	return &Client{Query: &Query{query: q, coreQuery: new(core.Query).WithGraphQLQuery(q)}, dep0Client: dep0.Connect(connection), dep1Client: dep1.Connect(connection), dep2Client: dep2.Connect(connection)}
+	return &Client{Query: &Query{query: q, coreQuery: new(core.Query).WithGraphQLQuery(q)}}
 }
 
 func defaultOrExplicit(client *dagger.Client) graphql.Client {

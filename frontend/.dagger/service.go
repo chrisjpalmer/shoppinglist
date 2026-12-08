@@ -2,8 +2,9 @@ package main
 
 import (
 	"context"
-	"dagger/frontend/internal/dagger"
 	"fmt"
+
+	core "dagger.io/dagger/core"
 )
 
 const (
@@ -22,8 +23,8 @@ const (
 
 // FrontendService - runs the frontend service inside a container
 // +up
-func (m *Frontend) FrontendService(ctx context.Context) (*dagger.Service, error) {
-	plt, err := dag.DefaultPlatform(ctx)
+func (m *Frontend) FrontendService(ctx context.Context) (*core.Service, error) {
+	plt, err := core.DefaultPlatform(ctx)
 	if err != nil {
 		return nil, err
 	}
@@ -37,5 +38,5 @@ func (m *Frontend) FrontendService(ctx context.Context) (*dagger.Service, error)
 		WithEnvVariable("PUBLIC_BACKEND_URL", localBackendUrl).
 		WithEnvVariable("PUBLIC_SHOPPING_SITE_URL", localShoppingSiteUrl).
 		WithExposedPort(localFrontendPort).
-		AsService(dagger.ContainerAsServiceOpts{UseEntrypoint: true}), nil
+		AsService(core.ContainerAsServiceOpts{UseEntrypoint: true}), nil
 }

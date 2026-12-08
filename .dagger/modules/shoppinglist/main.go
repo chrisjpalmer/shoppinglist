@@ -16,10 +16,13 @@ package main
 
 import (
 	"context"
-	"dagger/shoppinglist/internal/dagger"
+	"dagger/shoppinglist/internal/dagger/clients/backend"
+	"dagger/shoppinglist/internal/dagger/clients/frontend"
+	"dagger/shoppinglist/internal/dagger/clients/helm"
 	"fmt"
 	"time"
 
+	"dagger.io/dagger/core"
 	telemetry "github.com/dagger/otel-go"
 	"golang.org/x/sync/errgroup"
 	"gopkg.in/yaml.v3"
@@ -27,21 +30,21 @@ import (
 
 type Shoppinglist struct {
 	// +private
-	Backend *dagger.Directory
+	Backend *core.Directory
 	// +private
-	Frontend *dagger.Directory
+	Frontend *core.Directory
 	// +private
-	RegistryPassword *dagger.Secret
+	RegistryPassword *core.Secret
 	// +private
-	KubeEnv *dagger.Secret
+	KubeEnv *core.Secret
 }
 
 func New(
-	ws *dagger.Workspace,
-	registryPassword *dagger.Secret,
-	kubeEnv *dagger.Secret,
+	ws *core.Workspace,
+	registryPassword *core.Secret,
+	kubeEnv *core.Secret,
 ) *Shoppinglist {
-	src := ws.Directory("/", dagger.WorkspaceDirectoryOpts{Gitignore: true})
+	src := ws.Directory("/", core.WorkspaceDirectoryOpts{Gitignore: true})
 
 	return &Shoppinglist{
 		Backend:          src.Directory("backend"),
@@ -54,7 +57,7 @@ func New(
 // +cache="never"
 func (m *Shoppinglist) BuildAndDeploy(
 	ctx context.Context,
-	ws *dagger.Workspace,
+	ws *core.Workspace,
 ) error {
 	tag := time.Now().Format("20060102-150405")
 
@@ -74,7 +77,7 @@ func (m *Shoppinglist) Deploy(
 	ctx context.Context,
 	env string,
 	tag string,
-	kubectlFile *dagger.Secret,
+	kubectlFile *core.Secret,
 	planningSiteURL,
 	backendURL string,
 	shoppingSiteURL string,
@@ -96,9 +99,9 @@ func (m *Shoppinglist) Deploy(
 // +cache="never"
 func (m *Shoppinglist) Build(
 	ctx context.Context,
-	ws *dagger.Workspace,
+	ws *core.Workspace,
 	tag string,
-	registryPassword *dagger.Secret,
+	registryPassword *core.Secret,
 ) (rerr error) {
 	ctx, span := Tracer().Start(ctx, "build")
 	defer telemetry.EndWithCause(span, &rerr)
@@ -116,24 +119,24 @@ func (m *Shoppinglist) Build(
 	return nil
 }
 
-func (m *Shoppinglist) publishBackend(ctx context.Context, ws *dagger.Workspace, tag string, registryPassword *dagger.Secret) (rerr error) {
+func (m *Shoppinglist) publishBackend(ctx context.Context, ws *core.Workspace, tag string, registryPassword *core.Secret) (rerr error) {
 	ctx, span := Tracer().Start(ctx, "publish-backend")
 	defer telemetry.EndWithCause(span, &rerr)
 
-	return dag.Backend(ws).Publish(ctx, tag, registryPassword)
+	return backend.New(ws).Publish(ctx, tag, registryPassword)
 }
 
-func (m *Shoppinglist) publishFrontend(ctx context.Context, ws *dagger.Workspace, tag string, registryPassword *dagger.Secret) (rerr error) {
+func (m *Shoppinglist) publishFrontend(ctx context.Context, ws *core.Workspace, tag string, registryPassword *core.Secret) (rerr error) {
 	ctx, span := Tracer().Start(ctx, "publish-frontend")
 	defer telemetry.EndWithCause(span, &rerr)
 
-	return dag.Frontend(ws).Publish(ctx, tag, registryPassword)
+	return frontend.New(ws).Publish(ctx, tag, registryPassword)
 }
 
 func (m *Shoppinglist) deployBackend(
 	ctx context.Context,
 	tag string,
-	kubectlFile *dagger.Secret,
+	kubectlFile *core.Secret,
 	planningSiteURL string,
 ) (rerr error) {
 	ctx, span := Tracer().Start(ctx, "deploy backend")
@@ -144,11 +147,11 @@ func (m *Shoppinglist) deployBackend(
 		return err
 	}
 
-	_, err = dag.Helm().
+	_, err = helm.New().
 		Chart(m.Backend.Directory("helm")).
 		Package().
 		WithKubeconfigSecret(kubectlFile).
-		Install("backend", dagger.HelmPackageInstallOpts{Namespace: "backend", Values: []*dagger.File{valuesYaml}, CreateNamespace: true}).
+		Install("backend", helm.HelmPackageInstallOpts{Namespace: "backend", Values: []*core.File{valuesYaml}, CreateNamespace: true}).
 		Name(ctx)
 
 	if err != nil {
@@ -161,7 +164,7 @@ func (m *Shoppinglist) deployBackend(
 func (m *Shoppinglist) deployFrontend(
 	ctx context.Context,
 	tag string,
-	kubectlFile *dagger.Secret,
+	kubectlFile *core.Secret,
 	backendURL string,
 	shoppingSiteURL string,
 ) (rerr error) {
@@ -173,11 +176,11 @@ func (m *Shoppinglist) deployFrontend(
 		return err
 	}
 
-	_, err = dag.Helm().
+	_, err = helm.New().
 		Chart(m.Frontend.Directory("helm")).
 		Package().
 		WithKubeconfigSecret(kubectlFile).
-		Install("frontend", dagger.HelmPackageInstallOpts{Namespace: "frontend", Values: []*dagger.File{valuesYaml}, CreateNamespace: true}).
+		Install("frontend", helm.HelmPackageInstallOpts{Namespace: "frontend", Values: []*core.File{valuesYaml}, CreateNamespace: true}).
 		Name(ctx)
 
 	if err != nil {
@@ -187,7 +190,7 @@ func (m *Shoppinglist) deployFrontend(
 	return nil
 }
 
-func makeBackendValuesYaml(tag, planningSiteURL string) (*dagger.File, error) {
+func makeBackendValuesYaml(tag, planningSiteURL string) (*core.File, error) {
 	type Image struct {
 		Tag string `yaml:"tag"`
 	}
@@ -201,10 +204,10 @@ func makeBackendValuesYaml(tag, planningSiteURL string) (*dagger.File, error) {
 		return nil, err
 	}
 
-	return dag.File("values.yaml", string(out)), nil
+	return core.NewFile("values.yaml", string(out)), nil
 }
 
-func makeFrontendValuesYaml(tag, backendURL, shoppingSiteURL string) (*dagger.File, error) {
+func makeFrontendValuesYaml(tag, backendURL, shoppingSiteURL string) (*core.File, error) {
 	type Image struct {
 		Tag string `yaml:"tag"`
 	}
@@ -219,5 +222,5 @@ func makeFrontendValuesYaml(tag, backendURL, shoppingSiteURL string) (*dagger.Fi
 		return nil, err
 	}
 
-	return dag.File("values.yaml", string(out)), nil
+	return core.NewFile("values.yaml", string(out)), nil
 }

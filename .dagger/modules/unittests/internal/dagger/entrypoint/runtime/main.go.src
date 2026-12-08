@@ -3,10 +3,10 @@ package main
 
 import (
 	"context"
-	"dagger/unittests/internal/dagger"
 	"fmt"
 	"path/filepath"
 
+	"dagger.io/dagger/core"
 	"golang.org/x/mod/modfile"
 )
 
@@ -19,7 +19,7 @@ type Unittests struct {
 
 func New(
 	ctx context.Context,
-	ws *dagger.Workspace,
+	ws *core.Workspace,
 ) (*Unittests, error) {
 	paths, err := ws.Glob(ctx, "**/tests/go.mod")
 	if err != nil {
@@ -45,7 +45,7 @@ type Package struct {
 }
 
 // +check
-func (p *Package) Test(ctx context.Context, ws *dagger.Workspace) error {
+func (p *Package) Test(ctx context.Context, ws *core.Workspace) error {
 	ctr, err := p.testCtr(ctx, ws)
 	if err != nil {
 		return fmt.Errorf("error getting test container: %w")
@@ -59,21 +59,21 @@ func (p *Package) Test(ctx context.Context, ws *dagger.Workspace) error {
 	return nil
 }
 
-func (p *Package) testCtr(ctx context.Context, ws *dagger.Workspace) (*dagger.Container, error) {
+func (p *Package) testCtr(ctx context.Context, ws *core.Workspace) (*core.Container, error) {
 	ver, err := p.goVersion(ctx, ws)
 	if err != nil {
 		return nil, fmt.Errorf("error getting go version: %w", err)
 	}
 
-	return dag.Container().
+	return core.NewContainer().
 		From("golang:"+ver).
-		WithMountedCache("/go/pkg/mod", dag.CacheVolume("go-cache")).
+		WithMountedCache("/go/pkg/mod", core.NewCacheVolume("go-cache")).
 		WithEnvVariable("CGO_ENABLED", "0").
 		WithDirectory("/src", ws.Directory("/")).
 		WithWorkdir(filepath.Join("/src", p.Path)), nil
 }
 
-func (p *Package) goVersion(ctx context.Context, ws *dagger.Workspace) (string, error) {
+func (p *Package) goVersion(ctx context.Context, ws *core.Workspace) (string, error) {
 	s, err := ws.File(filepath.Join(p.Path, "go.mod")).Contents(ctx)
 	if err != nil {
 		return "", fmt.Errorf("error getting file contents: %w", err)
