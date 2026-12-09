@@ -98,7 +98,9 @@ Dagger only requires docker to be running on your machine.
 ```sh
 asdf plugin add dagger && asdf install # only the first time
 
-dagger checks
+export DAGGER_X_RELEASE=v1.0.0-beta.31
+
+dagger check
 ```
 
 ## Running the project through dagger
@@ -111,15 +113,7 @@ dagger up
 
 ## Generating code
 
-To regenerate any generated code (protos, gotempl, sqlc), cd into the `./backend` or `./frontend` directory and run:
-
-```sh
-cd ./frontend
-dagger generate
-
-cd ./backend
-dagger generate
-```
+To regenerate any generated code (protos, gotempl, sqlc), run `dagger generate`.
 
 ## AI Agents
 
