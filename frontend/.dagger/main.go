@@ -24,7 +24,7 @@ import (
 )
 
 const (
-	nodeVersion = "node:22.18.0"
+	nodeVersion = "node:22-alpine"
 )
 
 type Frontend struct {
