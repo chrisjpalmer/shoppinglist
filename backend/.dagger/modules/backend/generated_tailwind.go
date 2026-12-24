@@ -30,7 +30,7 @@ func (m *Backend) tailwind(ctx context.Context) (*core.Container, error) {
 	}
 
 	return core.NewContainer().
-		From("node:"+nodeVer).
+		From("node:"+nodeVer+"-alpine").
 		WithMountedCache("/root/.npm", core.NewCacheVolume("npm-tailwind-cache")).
 		WithDirectory("/src", m.Src).
 		WithWorkdir("/src/shopping/tailwind").
