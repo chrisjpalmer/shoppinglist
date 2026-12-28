@@ -29,5 +29,6 @@
 ["","oci-sha",["docker.io/library/golang:1.27"],"sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5"]
 ["","oci-sha",["docker.io/library/golang:1.27-alpine"],"sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280"]
 ["","oci-sha",["docker.io/library/node:22.18.0"],"sha256:3266bc9e8bee1acc8a77386eefaf574987d2729b8c5ec35b0dbd6ddbc40b0ce2"]
+["","oci-sha",["docker.io/library/node:22.18.0-alpine"],"sha256:1b2479dd35a99687d6638f5976fd235e26c5b37e8122f786fcd5fe231d63de5b"]
 ["","oci-sha",["docker.io/sqlc/sqlc:1.29.0"],"sha256:0de3f476fb9c11192b4dd5413c531512e9fc5b3ec3cce075b7d7b4709a0c3e58"]
 ["","vanity-url",["https://dagger.io/sdk/helpers"],"https://github.com/dagger/sdk-helpers"]
